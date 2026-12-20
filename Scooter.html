@@ -8,6 +8,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P39BQ48N');</script>
 <!-- End Google Tag Manager -->
+<style>html.pw-locked body{visibility:hidden}</style>
+<!-- Password gate (front-end only; see README) -->
+<script>(function(){
+var H="5940835517bee3bb468b2aa6e5044de5e6a79f89aa6a19b95d9f01280779be38";
+if(sessionStorage.getItem("pwgate")===H){return;}
+document.documentElement.classList.add("pw-locked");
+function build(){
+var o=document.createElement("div");o.id="pw-gate";
+o.setAttribute("style","position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f6f1e7;font-family:Lato,'Noto Sans TC',sans-serif;visibility:visible");
+o.innerHTML='<form style="width:min(360px,90vw);display:flex;flex-direction:column;gap:14px;text-align:center;color:#16271e">'+
+'<p style="margin:0;font-size:20px;font-weight:700">Password required</p>'+
+'<p style="margin:0;font-size:14px;color:#4a5c52">Enter the password to view the case studies.</p>'+
+'<input id="pw-input" type="password" autocomplete="current-password" required style="min-height:44px;padding:0 14px;border:1px solid #d8cdbb;border-radius:8px;font:inherit;background:#fcfaf5">'+
+'<button type="submit" style="min-height:44px;border:0;border-radius:999px;background:#1f4a33;color:#fff;font:inherit;font-weight:700;cursor:pointer">Enter</button>'+
+'<p id="pw-err" role="alert" style="min-height:20px;margin:0;font-size:14px;color:#b3261e"></p></form>';
+document.documentElement.appendChild(o);
+o.querySelector("form").addEventListener("submit",function(e){
+e.preventDefault();var v=document.getElementById("pw-input").value;
+var err=document.getElementById("pw-err");
+if(!window.crypto||!crypto.subtle){err.textContent="This browser cannot verify the password.";return;}
+crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+if(hex===H){sessionStorage.setItem("pwgate",H);document.documentElement.classList.remove("pw-locked");o.remove();}
+else{err.textContent="Incorrect password. Please try again.";document.getElementById("pw-input").select();}
+});});
+}
+if(document.documentElement){build();}
+})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navigation on Scooter — Overview</title>
