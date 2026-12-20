@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDesign — Services Section</title>
+
+<!--
+  ============================================================
+  Services / 合作方式 — section for ludarlene.github.io
+  ------------------------------------------------------------
+  整合方式：
+  1. 把 <style id="services-css"> 內的規則貼進你的主 CSS
+     （所有變數都沿用你站上既有的 :root，不新增顏色）。
+  2. 把 <section id="services"> 整段貼進 index.html，
+     放在 #work 之後、#about 之前。
+  3. 導覽列加入： <a href="#services">Services</a>
+  4. 語言切換按鈕是選配。若你的站已有全站切換機制，
+     刪掉 .lang-switch 與底部 script，改用你既有的機制即可
+     （文字都放在 data-en / data-zh 屬性上）。
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&family=Fragment+Mono&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+/* ——— 你站上既有的 tokens，這裡只是為了預覽 ——— */
+:root{
+  --paper:#ffffff; --paper-deep:#f6f6f8; --card:#f6f6f8;
+  --ink:#0b0b0e; --ink-soft:#4b4b55; --ink-faint:#8a8a94;
+  --line:#e8e8ec; --line-strong:#d9d9e0;
+  --accent:#3457f0; --accent-soft:rgba(52,87,240,.08);
+  --m-pink:#f7b8e0; --m-sky:#9ec5f5; --m-lav:#c9c2f2; --m-peach:#f8d8c4; --m-mint:#d9f2e4;
+  --font-display:"Instrument Serif","Noto Serif TC",serif;
+  --font-text:"Schibsted Grotesk","Noto Sans TC",sans-serif;
+  --font-mono:"Fragment Mono",monospace;
+  --w-page:1160px; --w-prose:66ch;
+  --pad-x:clamp(1.25rem,5vw,3rem);
+  --r-lg:20px; --r-md:12px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:16px;-webkit-font-smoothing:antialiased}
+</style>
+
+<style id="services-css">
+/* ============ Services section ============ */
+#services{
+  padding:clamp(5rem,10vw,8.5rem) var(--pad-x);
+  background:var(--paper);
+  border-top:1px solid var(--line);
+}
+#services .svc-wrap{max-width:var(--w-page);margin:0 auto}
+
+/* — header — */
+#services .svc-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(1.5rem,4vw,4rem);align-items:end;
+  padding-bottom:clamp(2.5rem,5vw,4rem);
+}
+#services .eyebrow{
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 1.25rem;
+}
+#services h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.25rem,5.2vw,3.5rem);line-height:1.06;
+  letter-spacing:-.01em;margin:0;
+}
+#services .svc-intro{
+  font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.7;
+  color:var(--ink-soft);max-width:46ch;margin:0;
+}
+
+/* — service grid — */
+#services .svc-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+}
+#services .svc{
+  background:var(--paper);padding:clamp(1.75rem,3vw,2.5rem);
+  display:flex;flex-direction:column;gap:1rem;
+  transition:background .35s var(--ease-out);
+}
+#services .svc:hover{background:var(--paper-deep)}
+#services .svc-no{
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.65rem;
+}
+#services .svc-no::after{content:"";height:1px;flex:1;background:var(--line-strong)}
+#services .svc h3{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.15;margin:0;
+}
+#services .svc-zh{
+  font-size:.9375rem;color:var(--ink-faint);margin:-.5rem 0 0;letter-spacing:.01em;
+}
+#services .svc p.svc-desc{
+  font-size:.9375rem;line-height:1.7;color:var(--ink-soft);margin:0;max-width:38ch;
+}
+#services .svc ul{
+  list-style:none;margin:.25rem 0 0;padding:0;
+  display:flex;flex-wrap:wrap;gap:.4rem;
+}
+#services .svc li{
+  font-size:.8125rem;line-height:1;color:var(--ink-soft);
+  padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper-deep);
+}
+#services .svc:nth-child(1) .svc-no{color:var(--accent)}
+
+/* — process strip — */
+#services .svc-process{
+  margin-top:clamp(3rem,6vw,5rem);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.25rem,3vw,2.5rem);
+}
+#services .step{border-top:2px solid var(--ink);padding-top:1.1rem}
+#services .step:nth-child(2){border-top-color:var(--line-strong)}
+#services .step:nth-child(3){border-top-color:var(--line-strong)}
+#services .step-k{
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;
+  color:var(--ink-faint);display:block;margin-bottom:.5rem;
+}
+#services .step h4{font-size:1rem;font-weight:600;margin:0 0 .4rem;letter-spacing:-.005em}
+#services .step p{font-size:.875rem;line-height:1.65;color:var(--ink-soft);margin:0}
+
+/* — CTA — */
+#services .svc-cta{
+  margin-top:clamp(3rem,6vw,5rem);
+  background:var(--card);border-radius:var(--r-lg);
+  padding:clamp(2rem,4vw,3.25rem);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+#services .svc-cta h3{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.15;margin:0 0 .75rem;
+}
+#services .svc-cta p{font-size:.9375rem;line-height:1.7;color:var(--ink-soft);margin:0;max-width:52ch}
+#services .cta-actions{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+#services .btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--font-text);font-size:.9375rem;font-weight:500;
+  padding:.85rem 1.35rem;border-radius:999px;text-decoration:none;
+  border:1px solid transparent;white-space:nowrap;
+  transition:transform .3s var(--ease-out),background .3s var(--ease-out),border-color .3s var(--ease-out);
+}
+#services .btn-primary{background:var(--ink);color:var(--paper)}
+#services .btn-primary:hover{background:var(--accent);transform:translateY(-2px)}
+#services .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+#services .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+#services .btn svg{width:14px;height:14px;flex:none}
+
+/* — language switch (選配) — */
+#services .lang-switch{
+  display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;
+  overflow:hidden;margin-bottom:1.25rem;
+}
+#services .lang-switch button{
+  font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;
+  padding:.4rem .8rem;border:0;background:transparent;color:var(--ink-faint);
+  cursor:pointer;transition:background .25s var(--ease-out),color .25s var(--ease-out);
+}
+#services .lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* — responsive — */
+@media (max-width:880px){
+  #services .svc-head{grid-template-columns:1fr;align-items:start;gap:1.5rem}
+  #services .svc-grid{grid-template-columns:1fr}
+  #services .svc-process{grid-template-columns:1fr;gap:1.75rem}
+  #services .svc-cta{grid-template-columns:1fr}
+  #services .cta-actions{flex-direction:row;flex-wrap:wrap}
+}
+
+/* — 尊重使用者的動態偏好 — */
+@media (prefers-reduced-motion:reduce){
+  #services *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<section id="services" aria-labelledby="services-title">
+  <div class="svc-wrap">
+
+    <div class="svc-head">
+      <div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <p class="eyebrow" data-en="Services — DDesign" data-zh="合作方式 — DDesign">Services — DDesign</p>
+        <h2 id="services-title"
+            data-en="How we can work together"
+            data-zh="我們可以怎麼合作">How we can work together</h2>
+      </div>
+      <p class="svc-intro"
+         data-en="Alongside my role at Ionex Energy, I take on a small number of projects each year through DDesign — usually where a team needs a design system that holds up, a product defined properly from scratch, or both."
+         data-zh="在 Ionex Energy 的工作之外，我每年透過 DDesign 承接少量專案。多半是團隊需要一套撐得住的設計系統、需要一個從零被定義清楚的產品，或者兩者都要。">
+        Alongside my role at Ionex Energy, I take on a small number of projects each year through DDesign — usually where a team needs a design system that holds up, a product defined properly from scratch, or both.
+      </p>
+    </div>
+
+    <div class="svc-grid">
+
+      <article class="svc">
+        <span class="svc-no">01</span>
+        <h3 data-en="Design System Setup" data-zh="設計系統建置與導入">Design System Setup</h3>
+        <p class="svc-zh" data-en="設計系統建置與導入" data-zh="Design System Setup">設計系統建置與導入</p>
+        <p class="svc-desc"
+           data-en="Token architecture, component libraries, and a Figma-to-code pipeline your team can still maintain after I hand it over."
+           data-zh="Token 架構、元件庫，以及一條 Figma 到程式碼的流程——重點是我交接之後，你的團隊還維護得下去。">
+          Token architecture, component libraries, and a Figma-to-code pipeline your team can still maintain after I hand it over.
+        </p>
+        <ul>
+          <li data-en="Token architecture" data-zh="Token 架構">Token architecture</li>
+          <li data-en="Figma library" data-zh="Figma 元件庫">Figma library</li>
+          <li data-en="Code pipeline" data-zh="程式碼同步流程">Code pipeline</li>
+          <li data-en="Governance guide" data-zh="治理與貢獻規範">Governance guide</li>
+        </ul>
+      </article>
+
+      <article class="svc">
+        <span class="svc-no">02</span>
+        <h3 data-en="Product Definition" data-zh="產品規劃與 MVP 定義">Product Definition</h3>
+        <p class="svc-zh" data-en="產品規劃與 MVP 定義" data-zh="Product Definition">產品規劃與 MVP 定義</p>
+        <p class="svc-desc"
+           data-en="From research insight to a value proposition, a phased roadmap, and a scope small enough to actually ship."
+           data-zh="從研究洞察到價值主張、分階段的 roadmap，以及一個小到真的做得完的範疇。">
+          From research insight to a value proposition, a phased roadmap, and a scope small enough to actually ship.
+        </p>
+        <ul>
+          <li data-en="Research synthesis" data-zh="研究洞察整理">Research synthesis</li>
+          <li data-en="Value proposition" data-zh="價值主張">Value proposition</li>
+          <li data-en="Phased roadmap" data-zh="階段性 roadmap">Phased roadmap</li>
+          <li data-en="MVP scope" data-zh="MVP 範疇">MVP scope</li>
+        </ul>
+      </article>
+
+      <article class="svc">
+        <span class="svc-no">03</span>
+        <h3 data-en="End-to-End Design" data-zh="端到端 UX·UI 設計">End-to-End Design</h3>
+        <p class="svc-zh" data-en="端到端 UX·UI 設計" data-zh="End-to-End Design">端到端 UX·UI 設計</p>
+        <p class="svc-desc"
+           data-en="Full design for apps, B2B consoles and vehicle interfaces — flows and IA through to specs engineering can build from."
+           data-zh="App、企業後台與車機介面的完整設計：從流程與資訊架構，一路到工程能直接開工的規格。">
+          Full design for apps, B2B consoles and vehicle interfaces — flows and IA through to specs engineering can build from.
+        </p>
+        <ul>
+          <li data-en="Flows &amp; IA" data-zh="流程與資訊架構">Flows &amp; IA</li>
+          <li data-en="Interface design" data-zh="介面設計">Interface design</li>
+          <li data-en="Prototypes" data-zh="互動原型">Prototypes</li>
+          <li data-en="Handoff specs" data-zh="交付規格">Handoff specs</li>
+        </ul>
+      </article>
+
+      <article class="svc">
+        <span class="svc-no">04</span>
+        <h3 data-en="Design Ops &amp; AI Workflow" data-zh="AI 與工作流導入顧問">Design Ops &amp; AI Workflow</h3>
+        <p class="svc-zh" data-en="AI 與工作流導入顧問" data-zh="Design Ops &amp; AI Workflow">AI 與工作流導入顧問</p>
+        <p class="svc-desc"
+           data-en="Getting AI tools and design-to-code automation into a team's daily practice — not just into its slide deck."
+           data-zh="把 AI 工具與設計到實作的自動化，真的放進團隊的日常，而不是只留在簡報裡。">
+          Getting AI tools and design-to-code automation into a team's daily practice — not just into its slide deck.
+        </p>
+        <ul>
+          <li data-en="Workflow audit" data-zh="流程檢視">Workflow audit</li>
+          <li data-en="Tooling setup" data-zh="工具串接">Tooling setup</li>
+          <li data-en="Team enablement" data-zh="團隊帶入">Team enablement</li>
+          <li data-en="Documentation" data-zh="文件">Documentation</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <div class="svc-process">
+      <div class="step">
+        <span class="step-k">01</span>
+        <h4 data-en="Intro call" data-zh="先聊三十分鐘">Intro call</h4>
+        <p data-en="Thirty minutes, no charge. You describe the problem; I tell you honestly whether I'm the right person for it."
+           data-zh="三十分鐘，不收費。你描述問題，我老實告訴你我是不是合適的人。">
+          Thirty minutes, no charge. You describe the problem; I tell you honestly whether I'm the right person for it.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-k">02</span>
+        <h4 data-en="Scope &amp; proposal" data-zh="範疇與提案">Scope &amp; proposal</h4>
+        <p data-en="Within a week: what's in, what's deliberately out, the timeline, and the price. No surprises later."
+           data-zh="一週內給你：做什麼、刻意不做什麼、時程與費用。後面不會有意外。">
+          Within a week: what's in, what's deliberately out, the timeline, and the price. No surprises later.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-k">03</span>
+        <h4 data-en="Delivery in the open" data-zh="公開地交付">Delivery in the open</h4>
+        <p data-en="Weekly checkpoints with work you can see. You get the working files, not just the final pictures."
+           data-zh="以週為單位交付看得到的進度。你拿到的是可編輯的檔案，不是只有最後幾張圖。">
+          Weekly checkpoints with work you can see. You get the working files, not just the final pictures.
+        </p>
+      </div>
+    </div>
+
+    <div class="svc-cta">
+      <div>
+        <h3 data-en="Tell me what you're building." data-zh="說說你正在做的東西。">Tell me what you're building.</h3>
+        <p data-en="Because this runs alongside a full-time role, I'm selective about what I take on — but every enquiry gets a reply. A short note about the problem, the team and the timing is plenty to start."
+           data-zh="因為這是在正職之外進行，我承接得比較挑，但每一封信都會回。用幾句話說明問題、團隊狀況與時程，就足以開始。">
+          Because this runs alongside a full-time role, I'm selective about what I take on — but every enquiry gets a reply. A short note about the problem, the team and the timing is plenty to start.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:ludarlene@gmail.com?subject=Project%20enquiry%20—%20DDesign">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12v8H2z" stroke="currentColor" stroke-width="1.3"/><path d="m2.5 4.5 5.5 4 5.5-4" stroke="currentColor" stroke-width="1.3"/></svg>
+          ludarlene@gmail.com
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ludarlene/" target="_blank" rel="noopener">
+          <span data-en="LinkedIn" data-zh="LinkedIn">LinkedIn</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M11 5H6.5M11 5v4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* 語言切換（選配）。若站上已有全站切換，刪掉這段，改讀 data-en / data-zh 即可。 */
+(function () {
+  var section = document.getElementById('services');
+  if (!section) return;
+  var buttons = section.querySelectorAll('.lang-switch button');
+
+  function setLang(lang) {
+    section.querySelectorAll('[data-en]').forEach(function (el) {
+      var val = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en');
+      if (val != null) el.innerHTML = val;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    section.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+})();
+</script>
+
+</body>
+</html>

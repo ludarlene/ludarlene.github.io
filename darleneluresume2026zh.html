@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呂黛伶 Darlene Lu — 履歷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Schibsted+Grotesk:wght@400;500;600&family=Fragment+Mono&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#0b0b0e; --ink-soft:#4b4b55; --ink-faint:#8a8a94;
+  --line:#e8e8ec; --line-strong:#d9d9e0; --accent:#3457f0;
+  --font-display:"Instrument Serif","Noto Serif TC",serif;
+  --font-text:"Schibsted Grotesk","Noto Sans TC",sans-serif;
+  --font-mono:"Fragment Mono",monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#f6f6f8;color:var(--ink);
+  font-family:var(--font-text);font-size:10.5pt;line-height:1.75;
+  letter-spacing:.01em;-webkit-font-smoothing:antialiased;
+}
+.page{
+  width:210mm;min-height:297mm;margin:24px auto;background:var(--paper);
+  padding:17mm 18mm 14mm;
+}
+
+/* — header — */
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16mm;
+  padding-bottom:5mm;border-bottom:1.5px solid var(--ink);}
+h1{font-family:var(--font-display);font-weight:400;font-size:28pt;line-height:1.15;margin:0;letter-spacing:.02em}
+h1 .en{font-size:15pt;color:var(--ink-soft);margin-left:3mm;letter-spacing:0}
+.role{font-size:10.5pt;font-weight:500;color:var(--ink-soft);margin:1.5mm 0 0}
+.contact{font-family:var(--font-mono);font-size:7.8pt;line-height:1.85;color:var(--ink-soft);text-align:right;white-space:nowrap}
+.contact a{color:var(--ink-soft);text-decoration:none}
+
+/* — sections — */
+section{margin-top:7mm}
+h2{
+  font-family:var(--font-mono);font-size:7.8pt;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:400;margin:0 0 3.5mm;
+  padding-bottom:1.5mm;border-bottom:1px solid var(--line);
+}
+h2 .zh{font-family:var(--font-text);font-size:8.5pt;letter-spacing:.08em;margin-left:2.5mm}
+.summary{font-size:10.5pt;line-height:1.85;color:var(--ink-soft);margin:0}
+.summary strong{color:var(--ink);font-weight:500}
+
+/* — experience — */
+.job{margin-bottom:5.5mm;break-inside:avoid}
+.job:last-child{margin-bottom:0}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:8mm;margin-bottom:.5mm}
+.job-co{font-size:11.5pt;font-weight:700;margin:0;letter-spacing:.01em}
+.job-dates{font-family:var(--font-mono);font-size:8pt;color:var(--ink-faint);white-space:nowrap}
+.job-title{font-size:9.5pt;color:var(--ink-soft);margin:0 0 1.8mm;font-weight:500}
+ul{margin:0;padding:0;list-style:none}
+li{position:relative;padding-left:4.5mm;margin-bottom:1.4mm;font-size:9.8pt;line-height:1.72;color:var(--ink-soft)}
+li::before{content:"";position:absolute;left:0;top:2.4mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--line-strong)}
+li strong{color:var(--ink);font-weight:500}
+li:last-child{margin-bottom:0}
+
+/* — projects — */
+.proj{display:grid;grid-template-columns:38mm 1fr;gap:5mm;padding:3mm 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.proj:last-of-type{border-bottom:0}
+.proj-name{font-size:9.8pt;font-weight:700;margin:0;line-height:1.45}
+.proj-meta{font-family:var(--font-mono);font-size:7.5pt;color:var(--ink-faint);margin:.8mm 0 0}
+.proj-desc{font-size:9.5pt;line-height:1.72;color:var(--ink-soft);margin:0}
+
+/* — skills + education — */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+.skill-row{display:grid;grid-template-columns:26mm 1fr;gap:4mm;margin-bottom:2.4mm;font-size:9.5pt}
+.skill-k{font-size:8.5pt;font-weight:500;color:var(--ink-faint);padding-top:.4mm;letter-spacing:.04em}
+.skill-v{color:var(--ink-soft);line-height:1.72}
+.edu-deg{font-size:10pt;font-weight:700;margin:0}
+.edu-school{font-size:9.5pt;color:var(--ink-soft);margin:.8mm 0 0}
+
+/* — print — */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:15mm 16mm}
+  .page + .page{page-break-before:always}
+  a{color:inherit}
+}
+@media screen{
+  .page{box-shadow:0 1px 3px rgba(11,11,14,.06),0 12px 32px rgba(11,11,14,.06)}
+}
+@media (max-width:800px){
+  .page{width:auto;padding:8mm}
+  header{flex-direction:column;align-items:flex-start;gap:4mm}
+  .contact{text-align:left}
+  .two-col,.proj,.skill-row{grid-template-columns:1fr;gap:2mm}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <div>
+      <h1>呂黛伶<span class="en">Darlene T.L. Lu</span></h1>
+      <p class="role">資深 UI/UX 設計師 ．設計主管 ．台北</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:ludarlene@gmail.com">ludarlene@gmail.com</a><br>
+      +886 988 866 247<br>
+      <a href="https://ludarlene.github.io">ludarlene.github.io</a><br>
+      <a href="https://www.linkedin.com/in/ludarlene/">linkedin.com/in/ludarlene</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary <span class="zh">專業摘要</span></h2>
+    <p class="summary">
+      二十年以上產品設計經驗，橫跨台灣的科技與電動移動產業——HTC、拓連科技，現任職於 Ionex Energy。
+      我擅長三件事：<strong>建立能跨產品線長大的設計系統</strong>、<strong>把產品從零定義到一</strong>，
+      以及設計那些<strong>軟體必須對得上實體</strong>的介面——換電能源平台、車輛儀表、企業管理後台。
+      我習慣站得離工程很近：設計 token、元件庫、工程能直接開工的規格。
+      在 HTC 期間參與 <strong>40 件設計專利</strong>。
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience <span class="zh">工作經歷</span></h2>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">Ionex Energy Inc.</p>
+        <span class="job-dates">2022/06 — 至今</span>
+      </div>
+      <p class="job-title">UX/UI 設計主管</p>
+      <ul>
+        <li>主導 <strong>IonexOS</strong> 換電生態系 web console 的 UX/UI，並建立其底層設計系統：Figma 變數綁定、
+            <strong>30 多個 React 元件</strong>，以及以 Style Dictionary 與 GitHub Actions 建置的 token 管線。</li>
+        <li>制定產品線的設計策略，帶領設計師定義並解決專案的核心問題。</li>
+        <li>孵化新產品概念並向高層提案，從研究洞察、價值主張一路推進到明確的 MVP 範疇。</li>
+        <li>負責設計品質把關——確保行動、網頁與車機平台之間的視覺一致性與可用性。</li>
+        <li>執行使用者研究以支撐產品方向，並與工程、產品經理協作交付完整解決方案，而非單一畫面。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">拓連科技 Noodoe</p>
+        <span class="job-dates">2016/05 — 2022/06</span>
+      </div>
+      <p class="job-title">資深使用者經驗設計師</p>
+      <ul>
+        <li>設計 <strong>兩代 Kymco 機車儀表板</strong>——騎士只有零點幾秒可以讀取資訊，可讀性與行車安全是設計的前提。</li>
+        <li>交付 <strong>CHT CityOS</strong> 智慧城市 IoT 裝置管理後台，以及 <strong>Grabs Cabinet Management</strong>
+            Ionex 電池櫃網頁後台。</li>
+        <li>在多個並行產品上產出 UX 概念、線框、原型與功能架構圖。</li>
+        <li>以視覺溝通支援高層概念提案，並透過使用者研究驗證設計決策。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">HTC</p>
+        <span class="job-dates">2008/10 — 2016/04</span>
+      </div>
+      <p class="job-title">使用者經驗設計師 ．MAGIC Labs / Studio Engineering</p>
+      <ul>
+        <li>參與 <strong>40 件設計專利</strong>；設計 <strong>HTC Transfer Tool</strong> 與
+            <strong>HTC Lens Filter</strong>，兩者皆隨 HTC 裝置出貨。</li>
+        <li>為 HTC 裝置與服務設計並製作早期體驗原型，與工程共同從概念推進到可量產的原型。</li>
+        <li>執行早期研究並帶領創意工作坊，在解法被鎖定之前先把問題空間打開。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">Scenario Lab</p>
+        <span class="job-dates">2005/05 — 2008/10</span>
+      </div>
+      <p class="job-title">資訊設計師</p>
+      <ul>
+        <li>設計並開發網站與多媒體內容；執行使用者研究並主持工作坊。</li>
+        <li>設計並開發 <strong>Scenario Machine</strong> 數位敘事概念專案。</li>
+      </ul>
+    </div>
+
+  </section>
+
+</div>
+
+<div class="page">
+
+  <section style="margin-top:0">
+    <h2>Selected Projects <span class="zh">代表專案</span></h2>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">IonexOS 設計系統</p>
+        <p class="proj-meta">2024–2026 · Ionex Energy</p>
+      </div>
+      <p class="proj-desc">
+        為 Ionex 產品線建立統一的設計語言：token 架構、嚴格綁定變數的 Figma 元件庫、30 多個 React 元件，
+        以及透過 CI 讓設計與程式碼保持同步的 Style Dictionary 流程。包含貢獻與治理規範，
+        確保系統在交接之後仍能被維護。
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">iEnergy 2026</p>
+        <p class="proj-meta">2025–2026 · Ionex Energy</p>
+      </div>
+      <p class="proj-desc">
+        電動車換電網路的企業營運後台——站點狀態、電池櫃管理與能源報表，
+        服務的是在時間壓力下工作的維運團隊。
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">Kymco 機車儀表板</p>
+        <p class="proj-meta">拓連科技 · 兩個產品世代</p>
+      </div>
+      <p class="proj-desc">
+        面向騎士的儀表與導航介面，整個設計圍繞可讀性展開：
+        騎士能從路面上分出來的那零點幾秒，能吸收多少資訊。
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">CHT CityOS</p>
+        <p class="proj-meta">拓連科技 · 智慧城市 IoT</p>
+      </div>
+      <p class="proj-desc">
+        城市規模 IoT 佈建的裝置管理後台——把龐大且異質的裝置群，
+        收斂成一個看得懂的維運視圖。
+      </p>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:7.8pt;color:var(--ink-faint);margin:3mm 0 0">
+      完整案例請見 ludarlene.github.io
+    </p>
+  </section>
+
+  <section>
+    <h2>Skills <span class="zh">專業技能</span></h2>
+    <div class="skill-row">
+      <span class="skill-k">設計系統</span>
+      <span class="skill-v">設計 token ．元件庫 ．Figma 變數與 Token Studio ．Style Dictionary ．規範治理與貢獻機制 ．跨平台一致性</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">產品規劃</span>
+      <span class="skill-v">設計策略 ．概念孵化 ．價值主張 ．Roadmap 規劃 ．MVP 範疇定義 ．高層提案</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">使用者研究</span>
+      <span class="skill-v">使用者訪談 ．洞察整理 ．情境劇本方法 ．工作坊主持 ．可用性驗證</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">設計執行</span>
+      <span class="skill-v">互動與視覺設計 ．原型製作 ．動態設計 ．車機介面 ．企業後台設計</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">工具</span>
+      <span class="skill-v">Figma ．Sketch ．Zeplin ．Overflow ．Photoshop ．Illustrator ．After Effects ．HTML/CSS ．React（元件建置）．Git</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">團隊帶領</span>
+      <span class="skill-v">設計團隊領導 ．與工程、產品及硬體部門的跨職能協作 ．設計品質負責</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <h2>Education <span class="zh">學歷</span></h2>
+        <p class="edu-deg">應用藝術研究所 碩士</p>
+        <p class="edu-school">國立交通大學 ．2001</p>
+      </div>
+      <div>
+        <h2>Languages <span class="zh">語言</span></h2>
+        <p class="edu-deg">中文 — 母語</p>
+        <p class="edu-school">英文 — 具備專業工作能力</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

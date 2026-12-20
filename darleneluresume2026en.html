@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darlene T.L. Lu — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Schibsted+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#0b0b0e; --ink-soft:#4b4b55; --ink-faint:#8a8a94;
+  --line:#e8e8ec; --line-strong:#d9d9e0; --accent:#3457f0;
+  --font-display:"Instrument Serif",serif;
+  --font-text:"Schibsted Grotesk",sans-serif;
+  --font-mono:"Fragment Mono",monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#f6f6f8;color:var(--ink);
+  font-family:var(--font-text);font-size:10.5pt;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  width:210mm;min-height:297mm;margin:24px auto;background:var(--paper);
+  padding:17mm 18mm 14mm;
+}
+.page + .page{margin-top:20px}
+
+/* — header — */
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16mm;
+  padding-bottom:5mm;border-bottom:1.5px solid var(--ink);}
+h1{font-family:var(--font-display);font-weight:400;font-size:30pt;line-height:1;margin:0 0 2mm;letter-spacing:-.01em}
+.role{font-size:10.5pt;font-weight:500;color:var(--ink-soft);margin:0;letter-spacing:.005em}
+.contact{font-family:var(--font-mono);font-size:7.8pt;line-height:1.75;color:var(--ink-soft);text-align:right;white-space:nowrap}
+.contact a{color:var(--ink-soft);text-decoration:none}
+.contact a:hover{color:var(--accent)}
+
+/* — sections — */
+section{margin-top:7mm}
+h2{
+  font-family:var(--font-mono);font-size:7.8pt;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:400;margin:0 0 3.5mm;
+  padding-bottom:1.5mm;border-bottom:1px solid var(--line);
+}
+.summary{font-size:10.5pt;line-height:1.62;color:var(--ink-soft);margin:0;max-width:64em}
+.summary strong{color:var(--ink);font-weight:500}
+
+/* — experience — */
+.job{margin-bottom:5.5mm;break-inside:avoid}
+.job:last-child{margin-bottom:0}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:8mm;margin-bottom:.8mm}
+.job-co{font-size:11.5pt;font-weight:600;margin:0;letter-spacing:-.005em}
+.job-dates{font-family:var(--font-mono);font-size:8pt;color:var(--ink-faint);white-space:nowrap}
+.job-title{font-size:9.5pt;color:var(--ink-soft);margin:0 0 1.8mm;font-weight:500}
+ul{margin:0;padding:0;list-style:none}
+li{position:relative;padding-left:4.2mm;margin-bottom:1.2mm;font-size:9.8pt;line-height:1.5;color:var(--ink-soft)}
+li::before{content:"";position:absolute;left:0;top:1.9mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--line-strong)}
+li strong{color:var(--ink);font-weight:500}
+li:last-child{margin-bottom:0}
+
+/* — projects — */
+.proj{display:grid;grid-template-columns:34mm 1fr;gap:5mm;padding:2.6mm 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.proj:last-of-type{border-bottom:0}
+.proj-name{font-size:9.8pt;font-weight:600;margin:0;line-height:1.35}
+.proj-meta{font-family:var(--font-mono);font-size:7.5pt;color:var(--ink-faint);margin:.6mm 0 0}
+.proj-desc{font-size:9.5pt;line-height:1.5;color:var(--ink-soft);margin:0}
+
+/* — skills + education — */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+.skill-row{display:grid;grid-template-columns:30mm 1fr;gap:4mm;margin-bottom:2.2mm;font-size:9.5pt}
+.skill-k{font-family:var(--font-mono);font-size:7.8pt;letter-spacing:.06em;color:var(--ink-faint);padding-top:.7mm}
+.skill-v{color:var(--ink-soft)}
+.edu-deg{font-size:10pt;font-weight:600;margin:0}
+.edu-school{font-size:9.5pt;color:var(--ink-soft);margin:.6mm 0 0}
+
+/* — print — */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:15mm 16mm}
+  .page + .page{page-break-before:always}
+  a{color:inherit}
+}
+@media screen{
+  .page{box-shadow:0 1px 3px rgba(11,11,14,.06),0 12px 32px rgba(11,11,14,.06)}
+}
+@media (max-width:800px){
+  .page{width:auto;padding:8mm}
+  header{flex-direction:column;align-items:flex-start;gap:4mm}
+  .contact{text-align:left}
+  .two-col,.proj{grid-template-columns:1fr;gap:3mm}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Darlene T.L. Lu</h1>
+      <p class="role">Senior UI/UX Designer &nbsp;·&nbsp; Design Lead &nbsp;·&nbsp; Taipei, Taiwan</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:ludarlene@gmail.com">ludarlene@gmail.com</a><br>
+      +886 988 866 247<br>
+      <a href="https://ludarlene.github.io">ludarlene.github.io</a><br>
+      <a href="https://www.linkedin.com/in/ludarlene/">linkedin.com/in/ludarlene</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      Product designer and design lead with <strong>20+ years</strong> across Taiwan's technology and electric-mobility
+      industries — HTC, Noodoe, and now Ionex Energy. I build <strong>design systems that scale across product lines</strong>,
+      define <strong>products from zero to one</strong>, and design the interfaces where hardware and software have to feel
+      like one thing: EV energy platforms, vehicle instrument clusters, B2B consoles. I work close to engineering —
+      design tokens, component libraries, specs teams can build from. Contributed to <strong>40 design patents</strong> at HTC.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">Ionex Energy Inc.</p>
+        <span class="job-dates">Jun 2022 — Present</span>
+      </div>
+      <p class="job-title">UX/UI Design Lead</p>
+      <ul>
+        <li>Led the UX/UI of <strong>IonexOS</strong>, the web console for the Ionex battery-swapping ecosystem, and
+            established the design system behind it — Figma variable bindings, <strong>30+ React components</strong>,
+            and a token pipeline built on Style Dictionary and GitHub Actions.</li>
+        <li>Set design strategy across the product portfolio and guided designers in framing and solving core project problems.</li>
+        <li>Incubated new product concepts and presented proposals to executives, taking ideas from research insight
+            through value proposition to defined MVP scope.</li>
+        <li>Owned design quality — visual consistency and usability across mobile, web and in-vehicle platforms.</li>
+        <li>Ran user research to inform product direction, and partnered with engineering and product management to ship
+            complete solutions rather than screens.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">Noodoe Corporation</p>
+        <span class="job-dates">May 2016 — Jun 2022</span>
+      </div>
+      <p class="job-title">Senior UX Designer</p>
+      <ul>
+        <li>Designed <strong>two generations of Kymco scooter dashboards</strong> — instrument clusters where
+            glanceability and rider safety set the constraints.</li>
+        <li>Shipped <strong>CHT CityOS</strong>, a smart-city IoT device management console, and
+            <strong>Grabs Cabinet Management</strong>, the web console for Ionex battery cabinets.</li>
+        <li>Developed UX concepts, wireframes, prototypes and functional maps across multiple concurrent products.</li>
+        <li>Supported executive concept proposals with visual communication, and validated design decisions through user research.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">HTC</p>
+        <span class="job-dates">Oct 2008 — Apr 2016</span>
+      </div>
+      <p class="job-title">User Experience Designer — MAGIC Labs / Studio Engineering</p>
+      <ul>
+        <li>Contributed to <strong>40 design patents</strong>; designed <strong>HTC Transfer Tool</strong> and
+            <strong>HTC Lens Filter</strong>, both shipped on HTC devices.</li>
+        <li>Designed and prototyped early-stage experiences for HTC devices and services, from concept through
+            production-ready prototype with engineering.</li>
+        <li>Ran early-stage research and led creative workshops to open up problem spaces before solutions were fixed.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-co">Scenario Lab</p>
+        <span class="job-dates">May 2005 — Oct 2008</span>
+      </div>
+      <p class="job-title">Information Designer</p>
+      <ul>
+        <li>Designed and built websites and multimedia content; conducted user research and facilitated workshops.</li>
+        <li>Designed and developed <strong>Scenario Machine</strong>, a conceptual digital storytelling project.</li>
+      </ul>
+    </div>
+
+  </section>
+
+</div>
+
+<div class="page">
+
+  <section style="margin-top:0">
+    <h2>Selected Projects</h2>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">IonexOS Design System</p>
+        <p class="proj-meta">2024–2026 · Ionex Energy</p>
+      </div>
+      <p class="proj-desc">
+        A unified design language for the Ionex product portfolio: token architecture, a Figma library with strict
+        variable bindings, 30+ React components, and a Style Dictionary pipeline that keeps design and code in sync
+        through CI. Includes contribution and governance guidelines so the system survives handover.
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">iEnergy 2026</p>
+        <p class="proj-meta">2025–2026 · Ionex Energy</p>
+      </div>
+      <p class="proj-desc">
+        Enterprise console for operating EV battery-swap networks — station health, cabinet management and energy
+        reporting for operations teams working under time pressure.
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">Kymco Scooter Dashboards</p>
+        <p class="proj-meta">Noodoe · two product generations</p>
+      </div>
+      <p class="proj-desc">
+        Rider-facing instrument clusters and navigation, designed around glanceability: what a rider can absorb in
+        the fraction of a second they can spare from the road.
+      </p>
+    </div>
+
+    <div class="proj">
+      <div>
+        <p class="proj-name">CHT CityOS</p>
+        <p class="proj-meta">Noodoe · smart-city IoT</p>
+      </div>
+      <p class="proj-desc">
+        Device management console for city-scale IoT deployments — bringing a large, heterogeneous device fleet into
+        one legible operational view.
+      </p>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:7.8pt;color:var(--ink-faint);margin:3mm 0 0">
+      Full case studies at ludarlene.github.io
+    </p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skill-row">
+      <span class="skill-k">DESIGN SYSTEMS</span>
+      <span class="skill-v">Design tokens · Component libraries · Figma variables &amp; Token Studio · Style Dictionary · Governance &amp; contribution models · Cross-platform consistency</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">PRODUCT</span>
+      <span class="skill-v">Design strategy · Concept incubation · Value proposition · Roadmapping · MVP scoping · Executive proposals</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">RESEARCH</span>
+      <span class="skill-v">User interviews · Insight synthesis · Scenario methodology · Workshop facilitation · Usability validation</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">CRAFT</span>
+      <span class="skill-v">Interaction &amp; visual design · Prototyping · Motion · Vehicle HMI · B2B console design</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">TOOLS</span>
+      <span class="skill-v">Figma · Sketch · Zeplin · Overflow · Photoshop · Illustrator · After Effects · HTML/CSS · React (component scaffolding) · Git</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-k">LEADERSHIP</span>
+      <span class="skill-v">Design team leadership · Cross-functional collaboration with engineering, product and hardware · Design quality ownership</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <h2>Education</h2>
+        <p class="edu-deg">Master of Fine Arts, Institute of Applied Arts</p>
+        <p class="edu-school">National Chiao Tung University · 2001</p>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <p class="edu-deg">Mandarin Chinese — native</p>
+        <p class="edu-school">English — professional working proficiency</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

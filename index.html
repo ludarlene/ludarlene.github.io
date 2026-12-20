@@ -1,660 +1,1447 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darlene.Design — UI/UX Designer</title>
-    <meta name="description"
-        content="Darlene Lu — a UI/UX designer crafting calm interfaces for complex systems: EV energy platforms, vehicle HMI, and design systems.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Fragment+Mono:ital@0;1&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="assets/css/darlene.css">
-
-    <style>
-        /* ---- Hero ---- */
-        .home-hero {
-            text-align: center;
-            padding: clamp(5.5rem, 12vw, 9.5rem) 0 clamp(4.5rem, 9vw, 7rem);
-        }
-
-        /* Signature mark — writes itself on load */
-        .sig-mark {
-            margin: 0 auto 1.8rem;
-            width: 118px;
-        }
-
-        .sig-mark .sig-stroke {
-            stroke-dasharray: 100;
-            stroke-dashoffset: 100;
-            animation: sig-draw 1.7s cubic-bezier(0.45, 0, 0.3, 1) 0.3s forwards;
-        }
-
-        .sig-mark .sig-dot {
-            opacity: 0;
-            animation: sig-dot 0.5s ease 1.9s forwards;
-        }
-
-        @keyframes sig-draw {
-            to {
-                stroke-dashoffset: 0;
-            }
-        }
-
-        @keyframes sig-dot {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .sig-mark .sig-stroke {
-                animation: none;
-                stroke-dashoffset: 0;
-            }
-
-            .sig-mark .sig-dot {
-                animation: none;
-                opacity: 1;
-            }
-        }
-
-        .home-hero .eyebrow {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.05em;
-            color: var(--ink-soft);
-            margin-bottom: 1rem;
-        }
-
-        .home-hero h1 {
-            font-size: clamp(2.8rem, 7.5vw, 5.2rem);
-            max-width: 14ch;
-            margin: 0 auto 1.4rem;
-        }
-
-        .home-hero .lede {
-            color: var(--ink-soft);
-            font-size: clamp(0.98rem, 1.6vw, 1.12rem);
-            max-width: 46ch;
-            margin: 0 auto 2.4rem;
-        }
-
-        .hero-cta {
-            display: flex;
-            justify-content: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-line {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5em;
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(11, 11, 14, 0.25);
-            color: var(--ink);
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 0.8rem 1.6rem;
-            transition: transform 0.3s var(--ease-out), border-color 0.3s;
-        }
-
-        .btn-line:hover {
-            transform: translateY(-2px);
-            border-color: var(--ink);
-        }
-
-        /* ---- Centered intro ---- */
-        .center-intro {
-            text-align: center;
-            padding: clamp(4rem, 8vw, 6rem) 0 0;
-        }
-
-        .center-intro h2 {
-            font-family: var(--font-display);
-            font-weight: 400;
-            font-size: clamp(1.9rem, 4.2vw, 3rem);
-            line-height: 1.08;
-            max-width: 22ch;
-            margin: 1.2rem auto 1rem;
-        }
-
-        .center-intro h2 i {
-            color: var(--accent);
-        }
-
-        .center-intro .sub {
-            color: var(--ink-soft);
-            font-size: 0.95rem;
-            max-width: 46ch;
-            margin: 0 auto;
-        }
-
-        .pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 1.8rem;
-        }
-
-        .pill {
-            font-size: 0.78rem;
-            font-weight: 500;
-            border: 1px solid var(--line);
-            background: #fff;
-            color: var(--ink-soft);
-            border-radius: 999px;
-            padding: 0.42rem 1rem;
-        }
-
-        .pill.on {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: #fff;
-        }
-
-        /* ---- Work cards ---- */
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 1.1rem;
-            margin-top: 2.6rem;
-        }
-
-        .work-card {
-            border-radius: var(--r-lg);
-            padding: 1.7rem 1.6rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
-            min-height: 380px;
-        }
-
-        .work-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 30px 60px -32px rgba(11, 11, 14, 0.35);
-        }
-
-        .work-card.span-3 {
-            grid-column: span 3;
-        }
-
-        .work-card.span-2 {
-            grid-column: span 2;
-        }
-
-        .work-card .wc-no {
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            letter-spacing: 0.1em;
-            opacity: 0.65;
-            margin-bottom: 0.9rem;
-        }
-
-        .work-card h3 {
-            font-family: var(--font-display);
-            font-weight: 400;
-            font-size: clamp(1.5rem, 2.6vw, 2rem);
-            line-height: 1.05;
-            letter-spacing: -0.005em;
-            margin-bottom: 0.5rem;
-        }
-
-        .work-card .wc-desc {
-            font-size: 0.84rem;
-            line-height: 1.6;
-            opacity: 0.82;
-            max-width: 34ch;
-        }
-
-        .work-card .wc-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem 0.9rem;
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            opacity: 0.65;
-            margin: 0.8rem 0 1.1rem;
-        }
-
-        .work-card .wc-visual {
-            margin-top: auto;
-            border-radius: var(--r-md);
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            aspect-ratio: 16 / 8.5;
-            background: rgba(0, 0, 0, 0.12);
-        }
-
-        .work-card .wc-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            transition: transform 0.9s var(--ease-out);
-        }
-
-        .work-card:hover .wc-visual img {
-            transform: scale(1.04);
-        }
-
-        .work-card .wc-go {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid currentColor;
-            display: grid;
-            place-items: center;
-            font-size: 0.85rem;
-            opacity: 0.75;
-            transition: transform 0.35s var(--ease-out), opacity 0.35s;
-        }
-
-        .work-card:hover .wc-go {
-            transform: rotate(-45deg);
-            opacity: 1;
-        }
-
-        /* card palettes */
-        .wc-blue {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        .wc-ink {
-            background: var(--ink);
-            color: #fff;
-        }
-
-        .wc-pink {
-            background: var(--m-pink);
-            color: #571640;
-        }
-
-        .wc-cyan {
-            background: #7fd8f0;
-            color: #073d4d;
-        }
-
-        .wc-gray {
-            background: #dcdcdc;
-            color: #1f1f24;
-        }
-
-        .wc-pink .wc-visual,
-        .wc-cyan .wc-visual,
-        .wc-gray .wc-visual {
-            border-color: rgba(0, 0, 0, 0.14);
-        }
-
-        /* IonexOS token strip visual */
-        .token-strip {
-            margin-top: auto;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            grid-template-rows: repeat(2, 54px);
-            gap: 7px;
-        }
-
-        .token-strip i {
-            border-radius: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-        }
-
-        /* ---- About ---- */
-        .about-split {
-            display: grid;
-            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-            gap: clamp(2rem, 5vw, 4.5rem);
-            align-items: center;
-        }
-
-        .about-split .portrait {
-            border-radius: var(--r-lg);
-            overflow: hidden;
-            position: relative;
-            isolation: isolate;
-            border: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .about-split .portrait .mesh-bg {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background:
-                radial-gradient(60% 60% at 25% 30%, var(--m-pink) 0%, transparent 70%),
-                radial-gradient(55% 55% at 80% 25%, var(--m-sky) 0%, transparent 70%),
-                radial-gradient(60% 55% at 60% 85%, var(--m-lav) 0%, transparent 72%),
-                linear-gradient(180deg, #fdfbff, #f4f0fb);
-        }
-
-        .about-split .portrait img {
-            width: 76%;
-            height: auto;
-            margin: 0 auto;
-            padding: 2rem 0;
-        }
-
-        .about-split h2 {
-            font-family: var(--font-display);
-            font-weight: 400;
-            font-size: clamp(1.9rem, 4vw, 2.9rem);
-            line-height: 1.08;
-            margin-bottom: 1.2rem;
-        }
-
-        .about-split h2 i {
-            color: var(--accent);
-        }
-
-        .skill-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 1.6rem;
-        }
-
-        .skill-chips span {
-            font-size: 0.76rem;
-            font-weight: 500;
-            color: var(--ink-soft);
-            border: 1px solid var(--line-strong);
-            border-radius: 999px;
-            padding: 0.35rem 0.9rem;
-        }
-
-        /* ---- CTA panel ---- */
-        .cta-panel {
-            background: var(--ink);
-            border-radius: calc(var(--r-lg) + 6px);
-            padding: clamp(3.5rem, 8vw, 6rem) 2rem clamp(4rem, 9vw, 6.5rem);
-            text-align: center;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-            margin-top: clamp(4rem, 8vw, 6rem);
-        }
-
-        .cta-panel::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: -60%;
-            width: 130%;
-            height: 90%;
-            transform: translateX(-50%);
-            background: radial-gradient(50% 90% at 50% 100%,
-                    rgba(247, 184, 224, 0.5) 0%,
-                    rgba(158, 197, 245, 0.35) 40%,
-                    rgba(52, 87, 240, 0.22) 65%,
-                    transparent 100%);
-            filter: blur(10px);
-            pointer-events: none;
-        }
-
-        .cta-panel h2 {
-            font-family: var(--font-display);
-            font-weight: 400;
-            font-size: clamp(2rem, 5vw, 3.4rem);
-            line-height: 1.08;
-            max-width: 18ch;
-            margin: 0 auto 1.1rem;
-        }
-
-        .cta-panel h2 i {
-            color: var(--m-sky);
-        }
-
-        .cta-panel .sub {
-            color: rgba(255, 255, 255, 0.72);
-            font-size: 0.95rem;
-            max-width: 46ch;
-            margin: 0 auto 2.2rem;
-        }
-
-        .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5em;
-            background: #fff;
-            color: var(--ink);
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 0.8rem 1.7rem;
-            position: relative;
-            z-index: 1;
-            transition: transform 0.3s var(--ease-out);
-        }
-
-        .btn-ghost:hover {
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 900px) {
-            .work-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .work-card.span-3,
-            .work-card.span-2 {
-                grid-column: span 1;
-                min-height: 340px;
-            }
-
-            .about-split {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darlene Lu — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=LXGW+WenKai+TC&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap">
+<style>
+body{margin:0;background:#f6f1e7}
+html{scroll-padding-top:96px}
+a{color:#1f6a8a}a:hover{color:#3d7a4e}
+
+.tilt-link:focus-visible{outline:2px solid #2f6db0;outline-offset:4px}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;-webkit-font-smoothing:antialiased}
+@keyframes leafSwayNear{0%{transform:rotate(0deg) translate(0,0)}30%{transform:rotate(2.4deg) translate(-6px,4px)}55%{transform:rotate(-1.2deg) translate(4px,-2px)}80%{transform:rotate(1.6deg) translate(-3px,3px)}100%{transform:rotate(0deg) translate(0,0)}}
+@keyframes leafSwayFar{0%{transform:rotate(0deg)}50%{transform:rotate(-1.6deg) translate(5px,3px)}100%{transform:rotate(0deg)}}
+@keyframes leafDrift{0%{transform:rotate(-18deg) translate(0,0)}50%{transform:rotate(-15deg) translate(-14px,8px)}100%{transform:rotate(-18deg) translate(0,0)}}
+.sway-near{animation:leafSwayNear 9s ease-in-out infinite}
+.sway-far{animation:leafSwayFar 13s ease-in-out infinite}
+.sway-drift{animation:leafDrift 17s ease-in-out infinite}
+.leaf-wall{background-image:url(assets/leaf-wall.svg);background-size:cover;background-position:center;background-repeat:no-repeat;will-change:transform}
+@keyframes wallSway{0%{transform:rotate(0deg) translate(0,0) scale(1)}25%{transform:rotate(.6deg) translate(-10px,6px) scale(1.01)}55%{transform:rotate(-.4deg) translate(8px,-4px) scale(1)}80%{transform:rotate(.3deg) translate(-4px,4px) scale(1.012)}100%{transform:rotate(0deg) translate(0,0) scale(1)}}
+@keyframes wallSoft{0%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-.8deg) translate(16px,10px)}100%{transform:rotate(0deg) translate(0,0)}}
+@keyframes wallLight{0%,100%{opacity:.35}50%{opacity:.6}}
+.wall-sway{animation:wallSway 10s ease-in-out infinite}
+.wall-soft{animation:wallSoft 14s ease-in-out infinite,wallLight 7s ease-in-out infinite}
+.tree-shade{will-change:transform}
+.tree-near{transform-origin:10% 0%;animation:treeNear 8s ease-in-out infinite,treeRustle 2.6s ease-in-out infinite}
+.tree-far{transform-origin:90% 0%;animation:treeFar 12s ease-in-out infinite}
+@keyframes treeNear{0%,100%{transform:rotate(0deg) translate(0,0)}20%{transform:rotate(1.4deg) translate(-12px,6px)}45%{transform:rotate(-.8deg) translate(8px,-3px)}70%{transform:rotate(1deg) translate(-6px,5px)}}
+@keyframes treeRustle{0%,100%{opacity:.5}30%{opacity:.42}60%{opacity:.56}}
+@keyframes treeFar{0%,100%{transform:rotate(0deg) translate(0,0) scale(1.02)}50%{transform:rotate(-1.2deg) translate(18px,10px) scale(1.04)}}
+@keyframes sunBreath{0%,100%{opacity:.16;transform:translate(0,0)}50%{opacity:.24;transform:translate(-20px,10px)}}
+.sun-patch{animation:sunBreath 11s ease-in-out infinite}
+.dust{position:absolute;display:block;border-radius:999px;background:#f4e6b0;box-shadow:0 0 14px 5px rgba(244,230,176,0.75);opacity:.6;animation:dustFloat 24s ease-in-out infinite;will-change:transform,opacity}
+.dust.warm{background:#e8d48a;box-shadow:0 0 10px 3px rgba(232,212,138,0.55)}
+@keyframes dustFloat{0%{transform:translate(0,0);opacity:.35}25%{transform:translate(18px,-26px);opacity:.85}50%{transform:translate(-12px,-52px);opacity:.5}75%{transform:translate(14px,-30px);opacity:.9}100%{transform:translate(0,0);opacity:.35}}
+.ht-cell{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;transition:transform 1.8s cubic-bezier(.45,0,.25,1)}
+.ht-cell:hover{transform:scale(2.3);transition:transform .18s ease-out}
+.ht-cell:hover + .ht-cell,.ht-cell:has(+ .ht-cell:hover){transform:scale(1.6);transition:transform .25s ease-out}
+.ht-dot{display:block;aspect-ratio:1/1;border-radius:999px;animation:htBeat 2.4s ease-in-out infinite;will-change:transform}
+@keyframes htBeat{0%,60%,100%{transform:scale(1)}12%{transform:scale(1.28)}24%{transform:scale(.94)}36%{transform:scale(1.14)}48%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.ht-cell,.ht-cell:hover{transition:none}.ht-dot{animation:none}.dust,.sway-near,.sway-far,.sway-drift,.wall-sway,.wall-soft,.tree-near,.tree-far,.sun-patch{animation:none}}
+@media (max-width: 860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) !important}
+  .hero-art{display:none !important}
+  .work-grid{grid-template-columns:minmax(0,1fr) !important}
+  .work-grid > article,.work-grid > a{grid-column:auto !important}
+  .about-grid{grid-template-columns:minmax(0,1fr) !important}
+  .nav-links{gap:16px !important}
+}
+.nav-work{position:relative;display:inline-flex}
+.nav-menu{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:280px;padding:8px;border-radius:16px;background:#fcfaf5;box-shadow:0 2px 40px rgba(92,76,52,0.14);display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:30}
+.nav-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-work:hover .nav-menu,.nav-work:focus-within .nav-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-menu a{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;color:#16271e;text-decoration:none;font-size:15px;line-height:22px}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:#ebe3d5;color:#16271e}
+.nav-menu a[aria-current="page"]{background:#b9dcae}
+.nav-menu .num{font-size:12px;color:#3d7a4e;font-weight:700;letter-spacing:1px}
+@media (prefers-reduced-motion: reduce){.nav-menu{transition:none}}
+</style>
 </head>
-
 <body>
+<div style="width: 100%; min-height: 100vh; background: #f6f1e7; color: #16271e; font-family: Lato, Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 16px; line-height: 26px; overflow-x: clip">
 
-    <header class="site-header">
-        <div class="bar">
-            <a href="#top" class="wordmark">DDesign<span class="dot">.</span></a>
-            <nav class="site-nav">
-                <a href="#work" class="u-link">Work</a>
-                <a href="#about" class="u-link">About</a>
-                <a href="#contact" class="u-link">Contact</a>
-            </nav>
+  <!-- Nav -->
+  <header style="position: sticky; top: 0; z-index: 20; width: 100%; background: transparent; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 20px 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="#top" aria-label="Darlene’s Design — back to top" style="display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; text-decoration: none"><svg width="51" height="36" viewBox="0 0 104 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display: block; flex: none"><path d="M66.7812 0C75.9557 0 83.2344 1.21875 88.6172 3.65625C94 6.05989 97.8594 9.46224 100.195 13.8633C102.531 18.2643 103.699 23.4271 103.699 29.3516C103.699 32.8385 103.276 36.5794 102.43 40.5742C101.583 44.5352 100.229 48.4453 98.3672 52.3047C96.5052 56.1302 94.0677 59.6172 91.0547 62.7656C88.0755 65.9141 84.4362 68.4362 80.1367 70.332C75.8372 72.194 70.8099 72.7764 65.0547 72.7764C43.37 73.0607 21.6847 72.8555 0 73.125L12.4229 14.0859C14.1503 5.87673 21.3923 1.78162e-06 29.7812 0C41.5488 0 60.7028 1.64171e-06 66.7812 0ZM20.8711 57.4844H26.0234C30.1536 57.4844 33.6237 56.5703 36.4336 54.7422C39.2435 52.9141 41.4779 50.5781 43.1367 47.7344C44.8294 44.8906 46.0312 41.9284 46.7422 38.8477C47.4531 35.7669 47.8086 32.974 47.8086 30.4687C47.8086 27.1849 47.2161 24.4596 46.0312 22.293C44.8464 20.0924 42.8828 18.4336 40.1406 17.3164C37.3984 16.1992 34.7083 15.6406 30.0703 15.6406H29.707L20.8711 57.4844ZM57.8711 57.4844H63.0234C67.1536 57.4844 70.6237 56.5703 73.4336 54.7422C76.2435 52.9141 78.4779 50.5781 80.1367 47.7344C81.8294 44.8906 83.0312 41.9284 83.7422 38.8477C84.4531 35.7669 84.8086 32.974 84.8086 30.4687C84.8086 27.1849 84.2161 24.4596 83.0312 22.293C81.8464 20.0924 79.8828 18.4336 77.1406 17.3164C74.3984 16.1992 71.7083 15.6406 67.0703 15.6406H66.707L57.8711 57.4844Z" fill-rule="evenodd" clip-rule="evenodd" fill="#16271e"></path></svg><span style="color: #16271e; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: 0.3px; font-style: italic">Darlene’s Design</span></a>
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 32px; font-size: 15px">
+      <div class="nav-work"><a href="#work" aria-haspopup="true" style="display: inline-flex; align-items: center; gap: 2px; color: #16271e; text-decoration: none; padding: 10px 0">Work<span class="ms" aria-hidden="true" style="font-size: 18px">expand_more</span></a><div class="nav-menu" aria-label="Projects"><a href="IonexOS.html"><span class="num">01</span><span>IonexOS Design System</span></a><a href="Energy.html"><span class="num">02</span><span>IonexOS Energy Console</span></a><a href="Scooter.html"><span class="num">03</span><span>Navigation on Scooter</span></a><a href="Motorcycle.html"><span class="num">04</span><span>Motorcycle Dashboard</span></a><a href="City.html"><span class="num">05</span><span>Smart City Console</span></a><a href="#work" style="border-top: 1px solid #e3dacb; border-radius: 0 0 10px 10px; margin-top: 4px; color: #3d7a4e; font-weight: 700"><span class="ms" aria-hidden="true" style="font-size: 18px; align-self: center">grid_view</span><span>All work</span></a></div></div>
+      <a href="http://linkedin.com/in/ludarlene/" target="_blank" rel="noopener" style="color: var(--on-forest, #ffffff); text-decoration: none; padding: 10px 20px; border-radius: 999px; font-weight: 700; background-color: var(--leaf, #3d7a4e)">Contact</a>
+    </nav>
+  </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" style="position: relative; margin-top: -88px; padding: 160px 0 120px">
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+      <div class="leaf-wall wall-sway" style="position: absolute; inset: -8%"></div>
+      <div class="leaf-wall wall-soft" style="position: absolute; inset: -8%; opacity: 0.35; filter: blur(8px)"></div>
+    </div>
+    <div class="hero-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center">
+      <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 32px">
+        <p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; color: #16271e; font-size: 13px; line-height: 20px; padding: 6px 14px; border-radius: 999px; background-color: var(--on-forest, #ffffff)"><span class="ms" aria-hidden="true" style="font-size: 18px">location_on</span>Taipei-based UI/UX Designer</p>
+        <h1 style="margin: 0; font-family: 'Kaushan Script', 'LXGW WenKai TC', cursive; font-weight: 400; font-size: 80px; line-height: 96px; color: #16271e; letter-spacing: 0">Calm Interfaces for <span style="color: #3d7a4e">Complex</span> Systems.</h1>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 30px; color: #4a5c52">UI/UX work on EV energy platforms, vehicle HMI, and design systems. Curiosity-driven, detail-focused — turning dense, operational complexity into interfaces that feel quiet and clear.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <a href="#work" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #1f4a33; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px">View Works<span class="ms" aria-hidden="true" style="font-size: 20px">add</span></a>
+          <a href="http://linkedin.com/in/ludarlene/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #fcfaf5; color: #1f4a33; text-decoration: none; font-weight: 700; font-size: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10)">Contact Me<span class="ms" aria-hidden="true" style="font-size: 20px">arrow_forward</span></a>
         </div>
-    </header>
+      </div>
+      
+    </div>
+  </section>
 
-    <main id="top">
-
-        <!-- Hero -->
-        <section class="mesh-hero">
-            <div class="mesh" aria-hidden="true"></div>
-            <div class="page home-hero">
-                <div class="sig-mark" aria-hidden="true">
-                    <svg width="118" height="118" viewBox="4 0 60 64">
-                        <path class="sig-stroke" pathLength="100"
-                            d="M44 10 C46 24 46 38 43 50 C42 54 36 56 31 55 C22 53 18 46 20 39 C22 31 31 28 38 31 C41 32 43 34 44 37 M43 50 C45 53 50 54 55 51"
-                            fill="none" stroke="#0b0b0e" stroke-width="4" stroke-linecap="round" />
-                        <circle class="sig-dot" cx="57" cy="44" r="3.5" fill="#3457f0" />
-                    </svg>
-                </div>
-                <p class="eyebrow reveal">UI/UX design for EV energy platforms, vehicle HMI &amp; design systems.</p>
-                <h1 class="display reveal">Calm Interfaces for <i>Complex</i> Systems.</h1>
-                <p class="lede reveal">
-                    I'm Darlene Lu — a Taipei-based designer shaping the software behind electric
-                    mobility. Curiosity-driven, detail-obsessed.
-                </p>
-                <div class="hero-cta reveal">
-                    <a class="btn-ink" href="#work">View Works&nbsp;+</a>
-                    <a class="btn-line" href="#contact">Contact Me</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Work -->
-        <section id="work" class="page center-intro">
-            <span class="kicker reveal">Selected Work</span>
-            <h2 class="reveal">Five case studies, one <i>obsession</i> with clarity.</h2>
-            <p class="sub reveal">From rider dashboards at 60 km/h to consoles managing 500+ energy
-                stations — design that keeps complexity calm.</p>
-            <div class="pills reveal" aria-hidden="true">
-                <span class="pill on">All</span>
-                <span class="pill">Design Systems</span>
-                <span class="pill">B2B Platforms</span>
-                <span class="pill">Vehicle HMI</span>
-                <span class="pill">Smart City</span>
-            </div>
-
-            <div class="work-grid" style="text-align:left;">
-                <a class="work-card wc-blue span-3 reveal" href="./project5.html">
-                    <span class="wc-go">→</span>
-                    <div class="wc-no">NO. 01 — 2024–2026</div>
-                    <h3>IonexOS Design System</h3>
-                    <p class="wc-desc">One design language across every Ionex product — tokens from
-                        Figma Variables, 30+ React components, documented in Storybook.</p>
-                    <div class="wc-tags"><span>Design System</span><span>Tokens</span><span>Storybook</span></div>
-                    <div class="token-strip" aria-hidden="true">
-                        <i style="background:#00a0e9"></i>
-                        <i style="background:#668bfa"></i>
-                        <i style="background:#11c291"></i>
-                        <i style="background:#fbb376"></i>
-                        <i style="background:#fd5463"></i>
-                        <i style="background:#989db8"></i>
-                        <i style="background:#080f24"></i>
-                        <i style="background:#141e38"></i>
-                        <i style="background:#2a3558"></i>
-                        <i style="background:#ebf1f8"></i>
-                        <i style="background:#fafbfd"></i>
-                        <i style="background:linear-gradient(135deg,#00a0e9,#668bfa)"></i>
-                    </div>
-                </a>
-
-                <a class="work-card wc-ink span-3 reveal" href="./project4.html">
-                    <span class="wc-go">→</span>
-                    <div class="wc-no">NO. 02 — 2025–2026</div>
-                    <h3>iEnergy 2026</h3>
-                    <p class="wc-desc">The next-generation console for EV battery-swap networks —
-                        dashboard, assets, swap ops, customer care, and billing in one place.</p>
-                    <div class="wc-tags"><span>B2B Platform</span><span>Design Lead</span><span>Data-dense UI</span>
-                    </div>
-                    <div class="wc-visual"><img src="./img/ev_platform.png" alt="iEnergy 2026 console" loading="lazy">
-                    </div>
-                </a>
-
-                <a class="work-card wc-pink span-2 reveal" href="./project1.html">
-                    <span class="wc-go">→</span>
-                    <div class="wc-no">NO. 03</div>
-                    <h3>Navigation on Scooter</h3>
-                    <p class="wc-desc">A rider-first navigation dashboard — glanceable and safe at speed.</p>
-                    <div class="wc-tags"><span>Vehicle HMI</span><span>UX Research</span></div>
-                    <div class="wc-visual"><img src="./img/HeroImage.png" alt="Scooter navigation dashboard"
-                            loading="lazy"></div>
-                </a>
-
-                <a class="work-card wc-cyan span-2 reveal" href="./project2.html">
-                    <span class="wc-go">→</span>
-                    <div class="wc-no">NO. 04</div>
-                    <h3>Motorcycle Dashboard</h3>
-                    <p class="wc-desc">Co-creating a next-generation instrument cluster with riders and engineers.</p>
-                    <div class="wc-tags"><span>Vehicle HMI</span><span>Co-design</span></div>
-                    <div class="wc-visual"><img src="./img/HeroImage2.png" alt="Motorcycle dashboard" loading="lazy">
-                    </div>
-                </a>
-
-                <a class="work-card wc-gray span-2 reveal" href="./project3.html">
-                    <span class="wc-go">→</span>
-                    <div class="wc-no">NO. 05</div>
-                    <h3>Smart City Console</h3>
-                    <p class="wc-desc">One management console for thousands of city IoT devices.</p>
-                    <div class="wc-tags"><span>SaaS Console</span><span>IA</span><span>Data Viz</span></div>
-                    <div class="wc-visual"><img src="./img/citybg.png" alt="Smart city web console" loading="lazy">
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="page case-section">
-            <div class="section-marker reveal">
-                <span class="no">About</span>
-                <span class="rule"></span>
-            </div>
-            <div class="about-split">
-                <div class="portrait reveal">
-                    <div class="mesh-bg" aria-hidden="true"></div>
-                    <img src="./img/averta-darlene.png" alt="Portrait illustration of Darlene" loading="lazy">
-                </div>
-                <div class="reveal">
-                    <h2>A designer-<i>detective</i> at heart.</h2>
-                    <div class="prose">
-                        <p>
-                            I'm a curiosity-driven design explorer, always eager to understand how things
-                            work — and how they could work better. I observe the world with fresh eyes,
-                            turning everyday frictions into intuitive, fluid, beautifully-crafted experiences.
-                        </p>
-                        <p>
-                            From smart scooter interfaces to enterprise energy platforms, my work blends
-                            innovation with human connection. I don't just solve problems — I seek out
-                            better questions to ask. To me, design is how we bring people closer to the future.
-                        </p>
-                    </div>
-                    <div class="skill-chips">
-                        <span>UX Research</span>
-                        <span>UI Design</span>
-                        <span>Design Systems</span>
-                        <span>Figma</span>
-                        <span>Prototyping</span>
-                        <span>Workshops</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact CTA -->
-        <section id="contact" class="page">
-            <div class="cta-panel reveal">
-                <h2>Let's make something <i>calm</i> &amp; considered.</h2>
-                <p class="sub">Ideas, collaborations, or just a good design conversation — I'd love to
-                    hear from you.</p>
-                <a class="btn-ghost" href="https://www.linkedin.com/in/ludarlene/" target="_blank"
-                    rel="noopener">Connect on LinkedIn&nbsp;↗</a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="bar">
-            <span>© 2026 Darlene.Design</span>
-
-            <a href="#top" class="u-link">Back to top ↑</a>
+  <!-- Selected Work -->
+  <section id="work" style="position: relative; background: #fcfaf5; padding: 112px 0">
+    <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+      <span class="dust" style="left: 6%; top: 12%; width: 6px; height: 6px; animation-duration: 26s"></span>
+      <span class="dust warm" style="left: 14%; top: 48%; width: 4px; height: 4px; animation-duration: 21s; animation-delay: -6s"></span>
+      <span class="dust" style="left: 22%; top: 82%; width: 8px; height: 8px; animation-duration: 30s; animation-delay: -12s"></span>
+      <span class="dust warm" style="left: 31%; top: 26%; width: 3px; height: 3px; animation-duration: 19s; animation-delay: -3s"></span>
+      <span class="dust" style="left: 39%; top: 64%; width: 5px; height: 5px; animation-duration: 25s; animation-delay: -15s"></span>
+      <span class="dust warm" style="left: 47%; top: 9%; width: 4px; height: 4px; animation-duration: 23s; animation-delay: -9s"></span>
+      <span class="dust" style="left: 55%; top: 40%; width: 7px; height: 7px; animation-duration: 28s; animation-delay: -4s"></span>
+      <span class="dust warm" style="left: 61%; top: 90%; width: 3px; height: 3px; animation-duration: 20s; animation-delay: -11s"></span>
+      <span class="dust" style="left: 68%; top: 18%; width: 5px; height: 5px; animation-duration: 27s; animation-delay: -18s"></span>
+      <span class="dust warm" style="left: 76%; top: 56%; width: 4px; height: 4px; animation-duration: 22s; animation-delay: -7s"></span>
+      <span class="dust" style="left: 83%; top: 32%; width: 6px; height: 6px; animation-duration: 29s; animation-delay: -14s"></span>
+      <span class="dust warm" style="left: 90%; top: 74%; width: 3px; height: 3px; animation-duration: 18s; animation-delay: -2s"></span>
+      <span class="dust" style="left: 95%; top: 6%; width: 4px; height: 4px; animation-duration: 24s; animation-delay: -10s"></span>
+      <span class="dust" style="left: 3%; top: 70%; width: 5px; height: 5px; animation-duration: 26s; animation-delay: -20s"></span>
+    </div>
+    <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+          <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">Selected Work</p>
+          <h2 style="margin: 0; font-size: 40px; line-height: 50px; font-weight: 700; color: #16271e; font-style: italic; width: 782px">Five case studies, one <span style="color: #3d7a4e">obsession</span> with clarity.</h2>
+          <p style="margin: 0; color: #4a5c52">From rider dashboards to consoles managing 2000+ energy stations.</p>
         </div>
+        <div role="group" aria-label="Filter case studies" style="display: flex; flex-wrap: wrap; gap: 8px">
+          
+          <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 1px solid #e3dacb; border-radius: 999px; background: transparent; color: #16271e; font: inherit; font-size: 14px; cursor: pointer">Design Systems</button>
+          <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 1px solid #e3dacb; border-radius: 999px; background: transparent; color: #16271e; font: inherit; font-size: 14px; cursor: pointer">B2B Platforms</button>
+          <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 1px solid #e3dacb; border-radius: 999px; background: transparent; color: #16271e; font: inherit; font-size: 14px; cursor: pointer">Vehicle HMI</button>
+          <button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 1px solid #e3dacb; border-radius: 999px; background: transparent; color: #16271e; font: inherit; font-size: 14px; cursor: pointer">Smart City</button>
+        </div>
+      </div>
 
-    </footer>
+      <div class="work-grid" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px">
+        <a href="IonexOS.html" class="tilt-link" style="grid-column: span 3; display: flex; text-decoration: none; color: inherit; perspective: 900px; border-radius: 16px">
+        <article class="tilt-card" style="position: relative; flex: 1; background: #f6f1e7; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(92,76,52,0.10); display: flex; flex-direction: column; will-change: transform">
+          <div class="tilt-sheen" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease"></div>
+          <img style="width: 100%; aspect-ratio: 16 / 10; display: block; min-width: 0; object-fit: cover; height: 290px; border-radius: 8px; object-position: 50% 0%" src="assets/img-160a19bd.png">
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; color: #4a5c52"><span>NO. 01</span><span>2024–2026</span></div>
+            <h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700">IonexOS Design System</h3>
+            <p style="margin: 0; color: #4a5c52">A single design language across Ionex products — tokens from Figma Variables, 30+ React components, documented in Storybook.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Design System</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Tokens</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Storybook</span>
+            </div>
+          </div>
+        </article>
+        </a>
+        <a href="Energy.html" class="tilt-link" style="grid-column: span 3; display: flex; text-decoration: none; color: inherit; perspective: 900px; border-radius: 16px">
+        <article class="tilt-card" style="position: relative; flex: 1; background: #f6f1e7; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(92,76,52,0.10); display: flex; flex-direction: column; will-change: transform">
+          <div class="tilt-sheen" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease"></div>
+          
+          <img src="assets/img-78b7c4d6.png" width="864" height="574" style="max-width: 100%; height: 295px; display: block; object-fit: cover; width: 864px; aspect-ratio: 1340 / 890; object-position: 50% 56.8208%"><div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; color: #4a5c52"><span>NO. 02</span><span>2025–2026</span></div>
+            <h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700">IonexOS Energy Console</h3>
+            <p style="margin: 0; color: #4a5c52">A console for EV battery-swap networks — dashboard, assets, swap operations, customer care and billing.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">B2B Platform</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Design Lead</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Data-dense UI</span>
+            </div>
+          </div>
+        </article>
+        </a>
+        <a href="Scooter.html" class="tilt-link" style="grid-column: span 2; display: flex; text-decoration: none; color: inherit; perspective: 900px; border-radius: 16px">
+        <article class="tilt-card" style="position: relative; flex: 1; background: #f6f1e7; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(92,76,52,0.10); display: flex; flex-direction: column; will-change: transform">
+          <div class="tilt-sheen" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease"></div>
+          
+          <img src="assets/img-8176cc2f.png" width="864" height="568" style="max-width: 100%; height: 277px; display: block; object-fit: cover; width: 864px; aspect-ratio: 894 / 588; object-position: 72.6857% 55.4096%; object-view-box: inset(3.3206% 5.5272% 2.6722% 14.7083%)"><div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <div style="font-size: 13px; line-height: 20px; color: #4a5c52">NO. 03</div>
+            <h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700">Navigation on Scooter</h3>
+            <p style="margin: 0; color: #4a5c52">A rider-first navigation dashboard — glanceable and safe at speed.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Vehicle HMI</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">UX Research</span>
+            </div>
+          </div>
+        </article>
+        </a>
+        <a href="Motorcycle.html" class="tilt-link" style="grid-column: span 2; display: flex; text-decoration: none; color: inherit; perspective: 900px; border-radius: 16px">
+        <article class="tilt-card" style="position: relative; flex: 1; background: #f6f1e7; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(92,76,52,0.10); display: flex; flex-direction: column; will-change: transform">
+          <div class="tilt-sheen" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease"></div>
+          <img src="assets/img-d6e91acf.png" width="864" height="487" style="max-width: 100%; height: 270px; display: block; object-fit: cover; width: 864px; aspect-ratio: 1198 / 675; object-position: 49.6944% 48.8714%; object-view-box: inset(8.8673% 19.5985% 9.2768% 19.3603%)">
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <div style="font-size: 13px; line-height: 20px; color: #4a5c52">NO. 04</div>
+            <h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700">Motorcycle Dashboard</h3>
+            <p style="margin: 0; color: #4a5c52">A next-generation instrument cluster, co-designed with riders and engineers.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Vehicle HMI</span>
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Co-design</span>
+            </div>
+          </div>
+        </article>
+        </a>
+        <a href="City.html" class="tilt-link" style="grid-column: span 2; display: flex; text-decoration: none; color: inherit; perspective: 900px; border-radius: 16px">
+        <article class="tilt-card" style="position: relative; flex: 1; background: #f6f1e7; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(92,76,52,0.10); display: flex; flex-direction: column; will-change: transform">
+          <div class="tilt-sheen" aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease"></div>
+          <img style="width: 100%; aspect-ratio: 4 / 3; display: block; min-width: 0; object-fit: cover; object-position: 56.722% 23.2519%; object-view-box: inset(7.1867% 24.8661% 23.7214% 32.5905%)" src="assets/img-303e6650.png">
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <div style="font-size: 13px; line-height: 20px; color: #4a5c52">NO. 05</div>
+            <h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700">Smart City Console</h3>
+            <p style="margin: 0; color: #4a5c52">One management console for thousands of city IoT devices.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">SaaS Console</span>
+              
+              <span style="font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: 6px; background: #ebe3d5">Data Viz</span>
+            </div>
+          </div>
+        </article>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <script src="assets/js/darlene.js"></script>
+  <!-- About -->
+  <section id="about" style="position: relative; padding: 120px 0">
+    <div class="sway-far" aria-hidden="true" style="position: absolute; top: 40px; left: -80px; width: 420px; height: 320px; border-radius: 50% 50% 40% 60%; background: #d8cdbb; opacity: 0.25; filter: blur(48px); pointer-events: none"></div>
+    <div class="about-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center">
+      <div style="grid-column: span 5">
+        <div aria-hidden="true" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 5%; border-radius: 16px; background: #fcfaf5; box-shadow: 0 2px 40px rgba(92,76,52,0.14); display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); grid-template-rows: repeat(24, minmax(0, 1fr))">
+          <div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.08s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.08s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 53.1%; background: #087154; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.52s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.52s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 53.1%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.42s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.42s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 53.1%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.33s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.33s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 40.7%; background: #e3dacb; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.14s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.14s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 40.7%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.05s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.05s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.05s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.05s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 53.1%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.14s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.11s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.14s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 40.7%; background: #e3dacb; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 40.7%; background: #e3dacb; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.17s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.19s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 40.7%; background: #e3dacb; animation-delay: 0.33s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.24s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.25s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.29s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 34.4%; background: #e3dacb; animation-delay: 0.33s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.42s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.30s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.32s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.34s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.42s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 59.3%; background: #087154; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.52s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.37s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.38s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.40s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.47s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.52s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 28.2%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 78.0%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.43s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.44s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.46s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 71.8%; background: #087154; animation-delay: 0.49s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 65.6%; background: #087154; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 46.9%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.50s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.51s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.53s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.55s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.62s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.66s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.57s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.58s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.59s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.61s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.63s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.64s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.65s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.67s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.73s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.81s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.70s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.71s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.72s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.74s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.76s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.79s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.86s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.90s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.94s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.08s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.77s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.78s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.80s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.82s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.85s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.88s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.92s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.95s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 0.99s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.04s"></span>
+            </div><div class="ht-cell">
+              <span class="ht-dot" style="width: 22.0%; background: #e3dacb; animation-delay: 1.08s"></span>
+            </div>
+        </div>
+      </div>
+      <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 24px">
+        <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">About</p>
+        <h2 style="margin: 0; font-size: 40px; line-height: 50px; font-weight: 700; font-style: italic">A designer-<span style="color: #3d7a4e">detective</span> at heart.</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">A curious design explorer who turns everyday friction into intuitive experiences — from scooter interfaces to enterprise energy platforms.</p>
+        <ul aria-label="Skills" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">auto_awesome</span>AI UX &amp; UI</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">search</span>UX Research</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">web</span>UI Design</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">category</span>Design Systems</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">draw</span>Figma</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">touch_app</span>Prototyping</li>
+          <li style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #b9dcae; font-size: 14px"><span class="ms" aria-hidden="true" style="font-size: 18px">groups</span>Workshops</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding: 0 40px 96px">
+    <div style="position: relative; max-width: 1120px; margin: 0 auto; border-radius: 24px; background: #1f4a33; overflow: hidden; padding: 96px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+      <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit">
+        <div class="sun-patch" style="position: absolute; top: -20%; left: 8%; width: 84%; height: 140%; border-radius: 50%; background: #f4e6b0; opacity: 0.16; filter: blur(60px)"></div>
+        <img class="tree-shade tree-far" alt="" aria-hidden="true" src="assets/tree-shade-far-dark.svg" style="position: absolute; left: -12%; right: -12%; top: -12%; bottom: -12%; width: auto; height: auto; object-fit: cover; pointer-events: none; opacity: 0.35; filter: blur(10px)">
+        <img class="tree-shade tree-near" alt="" aria-hidden="true" src="assets/tree-shade-near-dark.svg" style="position: absolute; left: -10%; right: -10%; top: -10%; bottom: -10%; width: auto; height: auto; object-fit: cover; pointer-events: none; opacity: 0.5; filter: blur(1.5px)">
+      </div>
+      <img src="assets/logo-mark-cream.svg" alt="Darlene’s Design" style="position: relative; display: block; height: 48px; width: auto; margin: 0 0 8px">
+      <h2 style="position: relative; margin: 0; max-width: 720px; font-size: 48px; line-height: 1.17; font-weight: 400; color: #ffffff; letter-spacing: 0px; font-style: normal; font-family: &quot;Kaushan Script&quot;, &quot;LXGW WenKai TC&quot;, cursive">Let’s make something <span style="color: #f4e6b0">calm</span> &amp; considered.</h2>
+      <p style="position: relative; margin: 0; max-width: 520px; font-size: 18px; line-height: 30px; color: #e8f0e8">Have an idea, a collaboration, or just want to talk design? I’d love to hear from you.</p>
+      <a href="http://linkedin.com/in/ludarlene/" style="position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 32px; margin-top: 8px; border-radius: 999px; background: #f6f1e7; color: #1f4a33; text-decoration: none; font-weight: 700; font-size: 16px">Connect on LinkedIn<span class="ms" aria-hidden="true" style="font-size: 20px">north_east</span></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; line-height: 20px; color: #4a5c52"><span>© 2027 Darlene's Design</span>
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 4px; color: rgb(74, 92, 82); text-decoration: none; padding: 12px 0px">Back to top<span class="ms" aria-hidden="true" style="font-size: 18px">arrow_upward</span></a>
+  </footer>
+</div>
+
+<script>
+/* 3D tilt for work cards (ported from the Claude Design logic) */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.tilt-link').forEach(function(link){
+    var card = link.querySelector('.tilt-card'); if(!card) return;
+    var sheen = card.querySelector('.tilt-sheen');
+    var raf = 0, p = null;
+    function rest(){
+      card.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease';
+      card.style.transform = 'none';
+      card.style.boxShadow = '0 8px 24px rgba(92,76,52,0.10)';
+      if(sheen) sheen.style.opacity = 0;
+    }
+    rest();
+    if(reduce) return;
+    link.addEventListener('pointermove', function(e){
+      var r = link.getBoundingClientRect();
+      p = {tx:(e.clientX-r.left)/r.width-0.5, ty:(e.clientY-r.top)/r.height-0.5};
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = 0; if(!p) return;
+        card.style.transition = 'transform .12s ease-out, box-shadow .3s ease';
+        card.style.transform = 'rotateX('+(-p.ty*10).toFixed(2)+'deg) rotateY('+(p.tx*12).toFixed(2)+'deg) scale(1.03)';
+        card.style.boxShadow = (-p.tx*18).toFixed(1)+'px '+(p.ty*18+22).toFixed(1)+'px 48px rgba(92,76,52,0.24)';
+        if(sheen){ sheen.style.opacity = 1; sheen.style.background = 'radial-gradient(circle at '+((p.tx+.5)*100).toFixed(1)+'% '+((p.ty+.5)*100).toFixed(1)+'%, rgba(255,250,240,0.45), rgba(255,250,240,0) 55%)'; }
+      });
+    });
+    link.addEventListener('pointerleave', function(){ p = null; rest(); });
+  });
+})();
+</script>
 </body>
-
 </html>

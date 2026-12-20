@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart City Console — Research &amp; Define</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=LXGW+WenKai+TC&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap">
+<style>
+body{margin:0;background:#f6f1e7}
+html{scroll-padding-top:96px}
+a{color:#1f6a8a}a:hover{color:#3d7a4e}
+
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;-webkit-font-smoothing:antialiased}
+.leaf-wall{background-image:url(assets/leaf-wall.svg);background-size:cover;background-position:center;background-repeat:no-repeat;will-change:transform}
+@keyframes wallSway{0%{transform:rotate(0deg) translate(0,0) scale(1)}25%{transform:rotate(.6deg) translate(-10px,6px) scale(1.01)}55%{transform:rotate(-.4deg) translate(8px,-4px) scale(1)}80%{transform:rotate(.3deg) translate(-4px,4px) scale(1.012)}100%{transform:rotate(0deg) translate(0,0) scale(1)}}
+@keyframes wallSoft{0%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-.8deg) translate(16px,10px)}100%{transform:rotate(0deg) translate(0,0)}}
+@keyframes wallLight{0%,100%{opacity:.35}50%{opacity:.6}}
+.wall-sway{animation:wallSway 10s ease-in-out infinite}
+.wall-soft{animation:wallSoft 14s ease-in-out infinite,wallLight 7s ease-in-out infinite}
+.tree-shade{will-change:transform}
+.tree-near{transform-origin:10% 0%;animation:treeNear 8s ease-in-out infinite,treeRustle 2.6s ease-in-out infinite}
+.tree-far{transform-origin:90% 0%;animation:treeFar 12s ease-in-out infinite}
+@keyframes treeNear{0%,100%{transform:rotate(0deg) translate(0,0)}20%{transform:rotate(1.4deg) translate(-12px,6px)}45%{transform:rotate(-.8deg) translate(8px,-3px)}70%{transform:rotate(1deg) translate(-6px,5px)}}
+@keyframes treeRustle{0%,100%{opacity:.5}30%{opacity:.42}60%{opacity:.56}}
+@keyframes treeFar{0%,100%{transform:rotate(0deg) translate(0,0) scale(1.02)}50%{transform:rotate(-1.2deg) translate(18px,10px) scale(1.04)}}
+@keyframes sunBreath{0%,100%{opacity:.16;transform:translate(0,0)}50%{opacity:.24;transform:translate(-20px,10px)}}
+.sun-patch{animation:sunBreath 11s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.wall-sway,.wall-soft,.tree-near,.tree-far,.sun-patch{animation:none}}
+@media (max-width: 960px){
+  .view-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width: 760px){
+  .two-grid,.result-grid,.three-grid,.split-grid{grid-template-columns:minmax(0,1fr) !important}
+  .split-grid > div{grid-column:auto !important}
+  .role-grid{grid-template-columns:minmax(0,1fr) !important}
+  .role-col{border-right:0 !important;padding-right:0 !important}
+  .nav-links{gap:16px !important}
+}
+.nav-work{position:relative;display:inline-flex}
+.nav-menu{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:280px;padding:8px;border-radius:16px;background:#fcfaf5;box-shadow:0 2px 40px rgba(92,76,52,0.14);display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:30}
+.nav-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-work:hover .nav-menu,.nav-work:focus-within .nav-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-menu a{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;color:#16271e;text-decoration:none;font-size:15px;line-height:22px}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:#ebe3d5;color:#16271e}
+.nav-menu a[aria-current="page"]{background:#b9dcae}
+.nav-menu .num{font-size:12px;color:#3d7a4e;font-weight:700;letter-spacing:1px}
+@media (prefers-reduced-motion: reduce){.nav-menu{transition:none}}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #f6f1e7; color: #16271e; font-family: Lato, Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: 16px; line-height: 26px; overflow-x: clip">
+
+  <!-- Nav -->
+  <header style="position: sticky; top: 0; z-index: 20; width: 100%; background: transparent; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 20px 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="index.html" aria-label="Darlene’s Design — home" style="display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; text-decoration: none"><svg width="51" height="36" viewBox="0 0 104 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display: block; flex: none"><path d="M66.7812 0C75.9557 0 83.2344 1.21875 88.6172 3.65625C94 6.05989 97.8594 9.46224 100.195 13.8633C102.531 18.2643 103.699 23.4271 103.699 29.3516C103.699 32.8385 103.276 36.5794 102.43 40.5742C101.583 44.5352 100.229 48.4453 98.3672 52.3047C96.5052 56.1302 94.0677 59.6172 91.0547 62.7656C88.0755 65.9141 84.4362 68.4362 80.1367 70.332C75.8372 72.194 70.8099 72.7764 65.0547 72.7764C43.37 73.0607 21.6847 72.8555 0 73.125L12.4229 14.0859C14.1503 5.87673 21.3923 1.78162e-06 29.7812 0C41.5488 0 60.7028 1.64171e-06 66.7812 0ZM20.8711 57.4844H26.0234C30.1536 57.4844 33.6237 56.5703 36.4336 54.7422C39.2435 52.9141 41.4779 50.5781 43.1367 47.7344C44.8294 44.8906 46.0312 41.9284 46.7422 38.8477C47.4531 35.7669 47.8086 32.974 47.8086 30.4687C47.8086 27.1849 47.2161 24.4596 46.0312 22.293C44.8464 20.0924 42.8828 18.4336 40.1406 17.3164C37.3984 16.1992 34.7083 15.6406 30.0703 15.6406H29.707L20.8711 57.4844ZM57.8711 57.4844H63.0234C67.1536 57.4844 70.6237 56.5703 73.4336 54.7422C76.2435 52.9141 78.4779 50.5781 80.1367 47.7344C81.8294 44.8906 83.0312 41.9284 83.7422 38.8477C84.4531 35.7669 84.8086 32.974 84.8086 30.4687C84.8086 27.1849 84.2161 24.4596 83.0312 22.293C81.8464 20.0924 79.8828 18.4336 77.1406 17.3164C74.3984 16.1992 71.7083 15.6406 67.0703 15.6406H66.707L57.8711 57.4844Z" fill-rule="evenodd" clip-rule="evenodd" fill="#16271e"></path></svg><span style="color: #16271e; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: 0.3px; font-style: italic">Darlene’s Design</span></a>
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 32px; font-size: 15px">
+      <div class="nav-work"><a href="index.html" aria-haspopup="true" style="display: inline-flex; align-items: center; gap: 2px; color: #16271e; text-decoration: none; padding: 10px 0">Work<span class="ms" aria-hidden="true" style="font-size: 18px">expand_more</span></a><div class="nav-menu" aria-label="Projects"><a href="IonexOS.html"><span class="num">01</span><span>IonexOS Design System</span></a><a href="Energy.html"><span class="num">02</span><span>IonexOS Energy Console</span></a><a href="Scooter.html"><span class="num">03</span><span>Navigation on Scooter</span></a><a href="Motorcycle.html"><span class="num">04</span><span>Motorcycle Dashboard</span></a><a href="City.html" aria-current="page"><span class="num">05</span><span>Smart City Console</span></a><a href="index.html" style="border-top: 1px solid #e3dacb; border-radius: 0 0 10px 10px; margin-top: 4px; color: #3d7a4e; font-weight: 700"><span class="ms" aria-hidden="true" style="font-size: 18px; align-self: center">grid_view</span><span>All work</span></a></div></div>
+      <a href="http://linkedin.com/in/ludarlene/" target="_blank" rel="noopener" style="color: var(--on-forest, #ffffff); text-decoration: none; padding: 10px 20px; border-radius: 999px; font-weight: 700; background-color: var(--leaf, #3d7a4e)">Contact</a>
+    </nav>
+  </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" style="position: relative; margin-top: -88px; min-height: 0px; display: flex; align-items: center; justify-content: center; padding: 152px 40px 72px; box-sizing: border-box; overflow: hidden; text-align: center; ">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background-color: #1f4a33; background-image: url(assets/leaf-wall.svg); background-size: cover; background-position: center; background-blend-mode: multiply; opacity: 0.82"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+      <div class="sun-patch" style="position: absolute; top: -30%; left: 20%; width: 60%; height: 120%; border-radius: 50%; background: #f4e6b0; opacity: 0.16; filter: blur(70px)"></div>
+      <img class="tree-shade tree-near" alt="" aria-hidden="true" src="assets/tree-shade-near-dark.svg" style="position: absolute; left: -10%; right: -10%; top: -10%; bottom: -10%; width: auto; height: auto; object-fit: cover; pointer-events: none; opacity: 0.5; filter: blur(1.5px)">
+    </div>
+    <div style="position: relative; max-width: 920px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+      <h1 style="margin: 0; font-family: 'Kaushan Script', 'LXGW WenKai TC', cursive; font-weight: 400; font-size: 64px; line-height: 80px; color: #ffffff">Smart City <span style="color: #f4e6b0">Console</span></h1>
+      <nav aria-label="Case study parts" style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px"><a href="City.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">01 · Overview</a><a href="City-define.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #f6f1e7; color: #1f4a33; text-decoration: none; font-size: 14px; font-weight: 700">02 · Research &amp; Define</a><a href="City-design.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">03 · Design &amp; Result</a></nav>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section style="background: #fcfaf5; padding: 112px 40px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">The Problem</p>
+        <h2 style="margin: 0; font-size: 36px; line-height: 46px; font-weight: 700; color: #16271e">Clarify what information matters most to the city</h2>
+      </div>
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+        <h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; color: #1f4a33">Target audience</h3>
+        <p style="margin: 0; color: #4a5c52">The original web console targeted every kind of user — which meant it had no real target audience. Our first step was to find the true users. Through interviews with CHT project managers, we identified two:</p>
+      </div>
+      <div class="two-grid" style="max-width: 880px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 32px; display: flex; gap: 20px; align-items: flex-start">
+            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">account_balance</span></span>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <h4 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">City Management</h4>
+              <p style="margin: 0; font-size: 14px; line-height: 22px; color: #3d7a4e; font-weight: 700">Decision maker of city management</p>
+            </div>
+          </div>
+          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 32px; display: flex; gap: 20px; align-items: flex-start">
+            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">engineering</span></span>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <h4 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Operator</h4>
+              <p style="margin: 0; font-size: 14px; line-height: 22px; color: #3d7a4e; font-weight: 700">Platform operator</p>
+            </div>
+          </div>
+      </div>
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+        <h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; color: #1f4a33">A complex multi-level, multi-user platform</h3>
+        <p style="margin: 0; color: #4a5c52">The system must meet administrators’ needs for asset and operational management. As a city-level smart pole system, it handles big data plus the assets of many units and the scenarios operators manage — so it needs a hierarchical structure, flexible permissions and support for many usage scenarios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Define -->
+  <section style="padding: 112px 40px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">The Define</p>
+        <h2 style="margin: 0; font-size: 36px; line-height: 46px; font-weight: 700; color: #16271e">Hierarchy definition</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">To manage a multi-device, multi-role, multi-level platform, I first defined the system architecture: grouping management units, and grouping managed devices. With that foundation, it became clear how to manage people and assets.</p>
+      </div>
+      <img style="width: 100%; aspect-ratio: 16 / 8; border-radius: 16px; display: block; min-width: 0; object-fit: cover" src="assets/img-7fbdbf1d.png">
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+        <h3 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; color: #1f4a33">Smart pole operation scenarios</h3>
+        <p style="margin: 0; color: #4a5c52">We interviewed managers who had built urban street lighting systems and found specific needs. We designed a solution for each:</p>
+      </div>
+      <ul style="max-width: 880px; width: 100%; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px" class="three-grid">
+          <li style="display: flex; gap: 14px; align-items: flex-start; background: #fcfaf5; border-radius: 16px; padding: 20px 24px; box-shadow: 0 8px 24px rgba(92,76,52,0.10)"><span class="ms" aria-hidden="true" style="font-size: 26px; color: #3d7a4e">notifications_active</span><span style="color: #16271e">Real-time notification of street light failures</span></li>
+          <li style="display: flex; gap: 14px; align-items: flex-start; background: #fcfaf5; border-radius: 16px; padding: 20px 24px; box-shadow: 0 8px 24px rgba(92,76,52,0.10)"><span class="ms" aria-hidden="true" style="font-size: 26px; color: #3d7a4e">select_all</span><span style="color: #16271e">Managing a large area of street lights at once</span></li>
+          <li style="display: flex; gap: 14px; align-items: flex-start; background: #fcfaf5; border-radius: 16px; padding: 20px 24px; box-shadow: 0 8px 24px rgba(92,76,52,0.10)"><span class="ms" aria-hidden="true" style="font-size: 26px; color: #3d7a4e">sensors</span><span style="color: #16271e">Real-time view of the equipment attached to each pole</span></li>
+      </ul>
+      <img style="width: 100%; aspect-ratio: 16 / 6; border-radius: 16px; display: block; min-width: 0; object-fit: cover" src="assets/img-ee2d5219.png">
+    </div>
+  </section>
+
+  <!-- Pager -->
+  <nav aria-label="Case study pages" style="padding: 64px 40px 48px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px"><a href="City.html" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #fcfaf5; box-shadow: 0 8px 24px rgba(92,76,52,0.10); color: #16271e; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #4a5c52"><span class="ms" aria-hidden="true" style="font-size: 18px">arrow_back</span>Previous · Part 1</span><span style="font-size: 20px; line-height: 28px; font-weight: 700">Overview</span></a><a href="City-design.html" style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #1f4a33; color: #ffffff; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #b9dcae">Next · Part 3<span class="ms" aria-hidden="true" style="font-size: 18px">arrow_forward</span></span><span style="font-size: 20px; line-height: 28px; font-weight: 700">Design &amp; Result</span></a></div>
+  </nav>
+
+  <!-- Footer -->
+  <footer style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; line-height: 20px; color: #4a5c52"><span>© 2027 Darlene's Design</span>
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 4px; color: rgb(74, 92, 82); text-decoration: none; padding: 12px 0px">Back to top<span class="ms" aria-hidden="true" style="font-size: 18px">arrow_upward</span></a>
+  </footer>
+</div>
+</body>
+</html>
