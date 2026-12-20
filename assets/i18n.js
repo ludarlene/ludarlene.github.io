@@ -457,9 +457,10 @@
     if (!nav || document.getElementById('lang-select')) return;
     var wrap = document.createElement('div');
     wrap.setAttribute('style', 'display:flex;align-items:center;gap:6px;font-size:14px');
+    wrap.setAttribute('style', 'position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px');
     wrap.innerHTML =
-      '<span class="ms" aria-hidden="true" style="font-size:20px;line-height:1">language</span>' +
-      '<select id="lang-select" aria-label="Language" style="font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:4px 10px;cursor:pointer;opacity:.85">' +
+      '<span class="ms" aria-hidden="true" style="font-size:22px;line-height:1">language</span>' +
+      '<select id="lang-select" aria-label="Language" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:14px">' +
       '<option value="en" style="color:#16271e">English</option>' +
       '<option value="zh" style="color:#16271e">中文</option>' +
       '</select>';
