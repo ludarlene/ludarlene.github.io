@@ -78,73 +78,43 @@ a{color:#1f6a8a}a:hover{color:#3d7a4e}
     <div style="position: relative; z-index: 1; max-width: 920px; display: flex; flex-direction: column; align-items: center; gap: 20px">
       <h1 style="margin: 0; font-family: 'Kaushan Script', 'LXGW WenKai TC', cursive; font-weight: 400; font-size: 80px; line-height: 96px; color: #ffffff">IonexOS <font color="#f4e6b0">Energy <span style="color: var(--on-forest, #ffffff)">Console</span></font></h1>
       <p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 32px; color: #e8f0e8">A new console for running EV battery-swap networks</p>
-      <nav aria-label="Case study parts" style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px"><a href="Energy.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #f6f1e7; color: #1f4a33; text-decoration: none; font-size: 14px; font-weight: 700">01 · Overview</a><a href="Energy-research.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">02 · Research &amp; Solution</a><a href="Energy-outcomes.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">03 · Interface &amp; Outcomes</a></nav>
+      <nav aria-label="Case study parts" style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px"><a href="Energy.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #f6f1e7; color: #1f4a33; text-decoration: none; font-size: 14px; font-weight: 700">01 · Overview</a><a href="Energy-research.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">02 · Research &amp; Define</a><a href="Energy-outcomes.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b9dcae; color: #ffffff; text-decoration: none; font-size: 14px">03 · Design &amp; Result</a></nav>
     </div>
   </section>
 
-  <!-- Overview -->
-  <section style="background: #fcfaf5; padding: 96px 40px 112px">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+  <!-- Introduction -->
+  <section style="background: #fcfaf5; padding: 112px 40px">
+    <div class="three-grid" style="box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%"><img src="assets/img-72e07cd6.webp" width="864" height="526" style="display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; aspect-ratio: 1200 / 731"><img src="assets/img-b2dfd791.webp" width="864" height="678" style="display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; aspect-ratio: 1200 / 731"><img src="assets/img-598d2bc9.webp" width="864" height="526" style="display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; aspect-ratio: 1200 / 731"></div><div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
       
-      <img src="assets/img-78b7c4d6.png" alt="IonexOS Energy Console shown on desktop and laptop screens" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 24px; box-shadow: 0 2px 40px rgba(92,76,52,0.14); height: 652px; object-position: 50% 55.7029%">
-      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
-        <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">01 — Overview</p>
-        <h2 style="margin: 0; font-size: 36px; line-height: 46px; font-weight: 700; color: #16271e">From a screen for watching stations to a system for running <span style="color: #3d7a4e">energy networks</span></h2>
-        <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">Our first Energy Station Console (2019–2022) showed that operators could watch a whole battery-swap network from one screen. By 2022 the new battery cabinet had been deployed and the network had outgrown it. There were hundreds of stations, thousands of batteries and new business lines — fleet rental, customer service, billing — and each one ran in its own tool.</p>
-        <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">So I redesigned web console from scratch. I didn't keep adding to one crowded dashboard. I split it into five focused modules that share one data model, one way to navigate and one design language.</p>
-      </div><dl class="meta-grid" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 8px 0; text-align: center; width: 100%; max-width: 880px; margin: 0 auto; box-sizing: border-box">
-        <div class="meta-col" style="display: flex; flex-direction: column; gap: 12px; padding: 0 32px"><dt style="font-size: 26px; line-height: 34px; font-weight: 700; color: #1f4a33; text-align: left">Role</dt><dd style="margin: 0; font-size: 17px; line-height: 29px; color: #4a5c52; text-align: left">Lead Product Designer — research, IA, interaction &amp; visual design</dd></div>
-        
-        <div class="meta-col" style="display: flex; flex-direction: column; gap: 12px; padding: 0 32px; border-left: 1px solid #e3dacb"><dt style="font-size: 26px; line-height: 34px; font-weight: 700; color: #1f4a33; text-align: left">Scope</dt><dd style="margin: 0; font-size: 17px; line-height: 29px; color: #4a5c52; text-align: left">Dashboard · Assets · Swap Ops · Customer Care · Billing</dd></div>
-        <div class="meta-col" style="display: flex; flex-direction: column; gap: 12px; padding: 0 32px; border-left: 1px solid #e3dacb"><dt style="font-size: 26px; line-height: 34px; font-weight: 700; color: #1f4a33; text-align: left">Platform</dt><dd style="margin: 0; font-size: 17px; line-height: 29px; color: #4a5c52; text-align: left">Web console, built on the IonexOS design system</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Problem -->
-  <section style="padding: 112px 40px">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
-        <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">02 — The Problem</p>
-        <h2 style="margin: 0; font-size: 36px; line-height: 46px; font-weight: 700; color: #16271e">Lots of data, lots of people, and no room for downtime</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">When a station is down, riders can’t swap batteries. The people who keep the network running range from field technicians to executives, but the old tools made all of them use the same general views.</p>
-      </div>
-      <div class="two-grid kpi-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
-          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 28px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center; text-align: left"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">account_tree</span></span>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; text-align: left"><h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; text-align: left; width: 233px">Multi-level user hierarchy</h3><p style="margin: 0; font-size: 14px; line-height: 22px; color: #4a5c52; font-weight: 400; text-align: left">Admins, staff and operators need different access levels and different views of the same underlying data — one size fits nobody.</p></div>
-              
-            </div>
+      <div style="max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; font-size: 13px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: #3d7a4e; font-weight: 700">Introduction</p>
+          <h2 style="margin: 0; font-size: 36px; line-height: 46px; font-weight: 700; color: #16271e">Designing the back office behind <span style="color: #3d7a4e">zero-wait</span> battery swapping</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">Ionex energy stations let riders swap an empty battery for a full one in seconds — no QR codes, no passwords. Behind that simple moment, network operators run a mix of wall-mounted Swap Points and scalable Mega Stations, with thousands of batteries charging at once.</p>
+          <p style="margin: 0; font-size: 18px; line-height: 30px; color: #4a5c52">IonexOS Energy Console is the back office they use to watch every station live, manage their batteries and keep the network earning. My role started with research in the operation center, then the information architecture, the UI flow and the visual design.</p>
+        </div>
+        <div class="role-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 32px; border-top: 1px solid #e3dacb">
+          <div class="role-col" style="border-right: 1px solid #e3dacb; padding-right: 32px; display: flex; flex-direction: column; gap: 12px">
+            <h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #1f4a33">Mission</h3>
+            <p style="margin: 0; color: #4a5c52">Give battery-swapping network operators one console to monitor stations live, manage assets and keep riders swapping.</p>
           </div>
-          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 28px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">notifications_active</span></span>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; text-align: left"><h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; text-align: left">Real-time critical alerts</h3><p style="margin: 0; font-size: 14px; line-height: 22px; color: #4a5c52; font-weight: 400; text-align: left">Swap failures and station outages must be visible and actionable within seconds, not buried in an event log.</p></div>
-              
-            </div>
+          <div class="role-col" style="border-right: 1px solid #e3dacb; padding-right: 32px; display: flex; flex-direction: column; gap: 12px">
+            <h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #1f4a33">Challenge</h3>
+            <p style="margin: 0; color: #4a5c52">Two station types, thousands of batteries and many roles — and when one station goes down, riders can’t swap.</p>
           </div>
-          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 28px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">call_split</span></span>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; text-align: left"><h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; text-align: left">Fragmented workflows</h3><p style="margin: 0; font-size: 14px; line-height: 22px; color: #4a5c52; font-weight: 400; text-align: left">A single customer complaint could touch swap records, battery health and billing — three separate tools, three separate logins.</p></div>
-              
-            </div>
+          <div class="role-col" style="padding-right: 32px; display: flex; flex-direction: column; gap: 12px">
+            <h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #1f4a33">My Role</h3>
+            <p style="margin: 0; color: #4a5c52">Lead Product Designer — user research, information architecture, interaction and visual design</p>
+            <p style="margin: 0; font-weight: 700; color: #16271e">2025 – 2026</p>
           </div>
-          <div style="background: #fcfaf5; border-radius: 16px; box-shadow: 0 8px 24px rgba(92,76,52,0.10); padding: 28px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-            <span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #b9dcae; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true" style="font-size: 32px; color: #1f4a33">monitoring</span></span>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; text-align: left"><h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; text-align: left">Revenue &amp; analytics</h3><p style="margin: 0; font-size: 14px; line-height: 22px; color: #4a5c52; font-weight: 400; text-align: left">Leadership needed swap patterns, revenue trends and utilisation insights for planning — previously assembled by hand in spreadsheets.</p></div>
-              
-            </div>
-          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Pager -->
   <nav aria-label="Case study pages" style="padding: 64px 40px 48px">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px"><a href="index.html" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #fcfaf5; box-shadow: 0 8px 24px rgba(92,76,52,0.10); color: #16271e; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #4a5c52"><span class="ms" aria-hidden="true" style="font-size: 18px">arrow_back</span>Back to</span><span style="font-size: 20px; line-height: 28px; font-weight: 700">All work</span></a><a href="Energy-research.html" style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #1f4a33; color: #ffffff; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #b9dcae">Next · Part 2<span class="ms" aria-hidden="true" style="font-size: 18px">arrow_forward</span></span><span style="font-size: 20px; line-height: 28px; font-weight: 700">Research &amp; Solution</span></a></div>
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px"><a href="index.html" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #fcfaf5; box-shadow: 0 8px 24px rgba(92,76,52,0.10); color: #16271e; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #4a5c52"><span class="ms" aria-hidden="true" style="font-size: 18px">arrow_back</span>Back to</span><span style="font-size: 20px; line-height: 28px; font-weight: 700">All work</span></a><a href="Energy-research.html" style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; padding: 24px 28px; border-radius: 16px; background: #1f4a33; color: #ffffff; text-decoration: none"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; color: #b9dcae">Next · Part 2<span class="ms" aria-hidden="true" style="font-size: 18px">arrow_forward</span></span><span style="font-size: 20px; line-height: 28px; font-weight: 700">Research &amp; Define</span></a></div>
   </nav>
 
   <!-- Footer -->
