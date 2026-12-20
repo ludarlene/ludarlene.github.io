@@ -420,6 +420,29 @@
     });
   }
 
+
+  // In 繁中, drop the spaces that English needed between inline pieces
+  // (e.g. "為 <span>複雜</span> 系統…" → "為<span>複雜</span>系統…").
+  var CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+  function trimCJKSpaces() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var v = n.nodeValue;
+      if (!/^\s|\s$/.test(v) || !v.trim()) continue;
+      var p = n.parentNode;
+      if (!p || SKIP[p.nodeName.toUpperCase()] || (p.closest && p.closest('.ms'))) continue;
+      if (!textOrig.has(n)) textOrig.set(n, v);
+      var core = v.trim(), t = v;
+      var prev = n.previousSibling, next = n.nextSibling;
+      var pt = prev ? (prev.textContent || '').trim() : '';
+      var nt = next ? (next.textContent || '').trim() : '';
+      if (pt && CJK.test(pt.slice(-1)) && CJK.test(core.charAt(0))) t = t.replace(/^\s+/, '');
+      if (nt && CJK.test(nt.charAt(0)) && CJK.test(core.slice(-1))) t = t.replace(/\s+$/, '');
+      if (t !== v) n.nodeValue = t;
+    }
+  }
+
   function apply(lang) {
     var toZh = lang === 'zh';
     var walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
@@ -434,6 +457,7 @@
       if (el.closest && el.closest('.ms')) return;
       swapAttrs(el, toZh);
     });
+    if (toZh) trimCJKSpaces();
     var t = document.querySelector('title');
     if (t) swapText(t.firstChild || t, toZh);
     document.documentElement.lang = toZh ? 'zh-Hant' : 'en';
