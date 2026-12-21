@@ -1,17 +1,23 @@
 {
-  "updated": "2026.12.14",
+  "updated": "2026.12.21",
   "videos": [
     {
-      "id": "oSxx4oHVVRw",
-      "t": "My Market Outlook for the Rest of 2026",
-      "c": "finance",
-      "d": "Dec 2026"
+      "id": "eliSlKf3XWE",
+      "t": "Design in 2027 needs proof a human was here",
+      "c": "design",
+      "d": "Nov 2026"
     },
     {
       "id": "pX5Ne9CsGZk",
       "t": "The Quiet Stock Market Crash? Vanguard Portfolio Update November 2026",
       "c": "finance",
       "d": "Nov 2026"
+    },
+    {
+      "id": "e_UJQs4PWFQ",
+      "t": "50 Free AI Tools You NEED to Try in 2026 🤯 #AITools #FreeAI #AI",
+      "c": "ai",
+      "d": "Oct 2026"
     },
     {
       "id": "LvoM5Ry4eqo",
@@ -38,8 +44,8 @@
       "d": "Sep 2026"
     },
     {
-      "id": "vBag4KrnxS0",
-      "t": "The Best FREE AI Tools Right Now (2026)",
+      "id": "pMkMuejz9ZA",
+      "t": "The 10 AI trends of 2027 are already here (simply explained)",
       "c": "ai",
       "d": "Aug 2026"
     },
@@ -56,6 +62,24 @@
       "d": "Jun 2026"
     },
     {
+      "id": "psyw2_j_5jk",
+      "t": "UI design is changing. New trends emerge.",
+      "c": "design",
+      "d": "Jun 2026"
+    },
+    {
+      "id": "dpO4mv9xHw0",
+      "t": "$100M Investor Explains: How to Invest in 2026",
+      "c": "finance",
+      "d": "Jun 2026"
+    },
+    {
+      "id": "5zVOuxP7b88",
+      "t": "Ranking the best investments for 2026",
+      "c": "finance",
+      "d": "Jun 2026"
+    },
+    {
       "id": "I62CvEwVS58",
       "t": "AI Has Changed Completely: Here&#39;s What Matters in 2026",
       "c": "ai",
@@ -64,12 +88,6 @@
     {
       "id": "MRDlEtoqSd0",
       "t": "How To Use AI in 2026: AI Tools Explained for Beginners",
-      "c": "ai",
-      "d": "May 2026"
-    },
-    {
-      "id": "tu4rU4YD1Jk",
-      "t": "Updated Essential AI Skills For 2026",
       "c": "ai",
       "d": "May 2026"
     },
@@ -98,6 +116,12 @@
       "d": "Apr 2026"
     },
     {
+      "id": "5K142Xmigkw",
+      "t": "The Top 5 Financial Trends to Watch in 2026",
+      "c": "finance",
+      "d": "Apr 2026"
+    },
+    {
       "id": "UH0pqsq2i80",
       "t": "AI Tools for every task in 2026",
       "c": "ai",
@@ -106,18 +130,6 @@
     {
       "id": "oS6yrgwSIqc",
       "t": "5 BIGGEST UI/UX Design Trends Of 2026.",
-      "c": "design",
-      "d": "Mar 2026"
-    },
-    {
-      "id": "qaB5HF4ax9M",
-      "t": "Google just changed the future of UI/UX design...",
-      "c": "design",
-      "d": "Mar 2026"
-    },
-    {
-      "id": "t-ep6Qcxqoc",
-      "t": "graphic design INs and OUTs for 2026",
       "c": "design",
       "d": "Mar 2026"
     },
@@ -134,15 +146,15 @@
       "d": "Feb 2026"
     },
     {
-      "id": "H48JZ7e100Y",
-      "t": "2026 Design Trends: What To Keep &amp; What To Kill",
-      "c": "design",
-      "d": "Feb 2026"
-    },
-    {
       "id": "B23W1gRT9eY",
       "t": "Top 6 AI Trends That Will Define 2026 (backed by data)",
       "c": "ai",
+      "d": "Jan 2026"
+    },
+    {
+      "id": "PASsk7lxTrc",
+      "t": "2026 Figma Crash Course - Brand &amp; UI/UX Design",
+      "c": "design",
       "d": "Jan 2026"
     },
     {
@@ -158,8 +170,8 @@
       "d": "Jan 2026"
     },
     {
-      "id": "ieyYkt-dBpo",
-      "t": "State of Fintech 2026: Everything You Need to Know - Rex &amp; Simon Talk Fintech SPECIAL",
+      "id": "XmJ2YAkzBZU",
+      "t": "Finance Trends 2026: How CFOs are shaping AI adoption strategy | Deloitte Insights",
       "c": "finance",
       "d": "Jan 2026"
     },
@@ -168,18 +180,6 @@
       "t": "2026 financial services regulation trends to watch",
       "c": "finance",
       "d": "Jan 2026"
-    },
-    {
-      "id": "zt0JA5rxdfM",
-      "t": "AI Trends 2026: Quantum, Agentic AI &amp; Smarter Automation",
-      "c": "ai",
-      "d": "Dec 2025"
-    },
-    {
-      "id": "SmhLuxlUIkc",
-      "t": "2026 UI/UX Design Trends - 2 of the Biggest Trends",
-      "c": "design",
-      "d": "Dec 2025"
     }
   ]
 }
